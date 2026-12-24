@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, memo } from 'react';
 import { useL } from '@/lib/i18n';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 const STAGES = [
   { until: 15, label: 'Uploading file to secure servers...', es: 'Subiendo el archivo a servidores seguros...', icon: '⬆️' },
@@ -76,7 +76,7 @@ function ProcessingView({ message, progress = 0 }) {
       {/* Outer glow rings */}
       <div className="relative flex items-center justify-center" style={{ width: size + 80, height: size + 80 }}>
         {[0, 1, 2].map(i => (
-          <motion.div
+          <m.div
             key={i}
             className="absolute rounded-full"
             style={{
@@ -139,7 +139,7 @@ function ProcessingView({ message, progress = 0 }) {
           {/* Center content */}
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
             <AnimatePresence mode="wait">
-              <motion.span
+              <m.span
                 key={stage.icon}
                 className="text-2xl"
                 initial={{ scale: 0.5, opacity: 0 }}
@@ -148,14 +148,14 @@ function ProcessingView({ message, progress = 0 }) {
                 transition={{ duration: 0.3 }}
               >
                 {stage.icon}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
-            <motion.span
+            <m.span
               className="text-2xl font-bold font-mono"
               style={{ color: '#00C896' }}
             >
               {pct}%
-            </motion.span>
+            </m.span>
           </div>
         </div>
       </div>
@@ -163,7 +163,7 @@ function ProcessingView({ message, progress = 0 }) {
       {/* Stage label */}
       <div className="flex flex-col items-center gap-3 text-center px-4">
         <AnimatePresence mode="wait">
-          <motion.p
+          <m.p
             key={stage.label}
             className="text-sm font-semibold text-foreground"
             initial={{ opacity: 0, y: 6 }}
@@ -172,7 +172,7 @@ function ProcessingView({ message, progress = 0 }) {
             transition={{ duration: 0.35 }}
           >
             {L(stage.label, stage.es)}
-          </motion.p>
+          </m.p>
         </AnimatePresence>
 
         {/* Mini progress bar */}

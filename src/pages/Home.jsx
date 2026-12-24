@@ -6,7 +6,7 @@ import ComingSoonTeaser from '@/components/ComingSoonTeaser';
 import { tools } from '@/lib/toolsConfig';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Check, ShieldCheck, Zap, FileX, Star, Lock, Trash2, Clock } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 // ─── Contador animado ──────────────────────────────────────────────────────────
 function useCounter(target, duration = 2000) {
@@ -29,7 +29,7 @@ const ToolCard = memo(function ToolCard({ tool, index }) {
   const { t } = useI18n();
   const Icon = tool.icon;
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1, duration: 0.3 }}
@@ -44,7 +44,7 @@ const ToolCard = memo(function ToolCard({ tool, index }) {
         <h3 className="font-bold text-lg text-foreground mb-2 leading-snug">{t(tool.nameKey)}</h3>
         <p className="text-base text-muted-foreground leading-relaxed">{t(tool.descKey)}</p>
       </Link>
-    </motion.div>
+    </m.div>
   );
 });
 
@@ -102,29 +102,29 @@ const WhySwitch = memo(function WhySwitch() {
   return (
     <section className="py-20 px-4 bg-foreground/[0.03] border-y border-border">
       <div className="max-w-5xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+        <m.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground mb-3">{L('Tired of surprise charges and daily limits?', '¿Cansado de cobros sorpresa y límites diarios?')}</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{L('FileXone was built for people frustrated with Smallpdf and iLovePDF.', 'FileXone nació para quienes están hartos de Smallpdf e iLovePDF.')}</p>
-        </motion.div>
+        </m.div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
           {reasons.map((r, i) => (
-            <motion.div key={r.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }} className="bg-background border border-border rounded-2xl p-6 flex flex-col gap-3">
+            <m.div key={r.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }} className="bg-background border border-border rounded-2xl p-6 flex flex-col gap-3">
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                 <r.icon className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-lg font-bold text-foreground">{r.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{r.text}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
-        <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }} className="text-center">
+        <m.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }} className="text-center">
           <Link to="/pricing">
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-10 font-bold shadow-lg shadow-primary/20" style={{ height: '56px', fontSize: '18px' }}>
               {L('Switch to FileXone — $7/month', 'Cámbiate a FileXone — $7/mes')} <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </Link>
           <p className="text-xs text-muted-foreground mt-3">{L('7-day money-back guarantee · No annual contracts · Cancel anytime', 'Garantía de devolución de 7 días · Sin contratos anuales · Cancela cuando quieras')}</p>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
@@ -159,13 +159,13 @@ const Testimonials = memo(function Testimonials() {
   return (
     <section className="py-16 px-4">
       <div className="max-w-4xl mx-auto">
-        <motion.h2 initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-2xl sm:text-3xl font-extrabold text-foreground text-center mb-2">
+        <m.h2 initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-2xl sm:text-3xl font-extrabold text-foreground text-center mb-2">
           {L('People who switched and never looked back', 'Personas que se cambiaron y no han vuelto atrás')}
-        </motion.h2>
+        </m.h2>
         <p className="text-sm text-muted-foreground text-center mb-10">{L('Real users. Real savings. No fluff.', 'Usuarios reales. Ahorro real. Sin rodeos.')}</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {items.map((item, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-card border border-border rounded-2xl p-5 flex flex-col gap-3">
+            <m.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-card border border-border rounded-2xl p-5 flex flex-col gap-3">
               <div className="flex gap-1">
                 {[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 text-primary fill-primary" />)}
               </div>
@@ -179,7 +179,7 @@ const Testimonials = memo(function Testimonials() {
                   <p className="text-xs text-muted-foreground">{item.company}</p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
@@ -202,13 +202,13 @@ const SecurityBadges = memo(function SecurityBadges() {
         <p className="text-xs text-muted-foreground text-center font-semibold uppercase tracking-widest mb-6">{L('Trusted & Secure', 'Confiable y seguro')}</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {badges.map((b, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="flex flex-col items-center text-center gap-2 p-3">
+            <m.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="flex flex-col items-center text-center gap-2 p-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                 <b.icon className="w-5 h-5 text-primary" />
               </div>
               <p className="text-xs font-semibold text-foreground leading-tight">{b.label}</p>
               <p className="text-xs text-muted-foreground">{b.sub}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
@@ -224,7 +224,7 @@ const StatsBar = memo(function StatsBar() {
   const savings = useCounter(60, 2500);
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -244,7 +244,7 @@ const StatsBar = memo(function StatsBar() {
           <p className="text-xs text-muted-foreground mt-1">{L('Saved vs Smallpdf', 'Ahorro frente a Smallpdf')}</p>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 });
 
@@ -259,38 +259,37 @@ export default memo(function Home() {
       {/* Hero */}
       <section className="py-12 sm:py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-8 bg-muted/60 border border-border rounded-full px-4 py-2 text-xs sm:text-sm w-full max-w-full">
+          <m.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-8 bg-muted/60 border border-border rounded-full px-4 py-2 text-xs sm:text-sm w-full max-w-full">
             <span className="text-muted-foreground line-through whitespace-nowrap">Adobe $23/mo</span>
             <span className="text-muted-foreground/40">·</span>
             <span className="text-muted-foreground line-through whitespace-nowrap">Smallpdf $12/mo</span>
             <span className="text-muted-foreground/40">·</span>
             <span className="font-bold px-2 py-0.5 rounded-full text-white text-xs sm:text-sm whitespace-nowrap" style={{ backgroundColor: '#10B981' }}>FileXone $7/mo ✓</span>
-          </motion.div>
+          </m.div>
 
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-3xl sm:text-5xl lg:text-7xl font-extrabold text-foreground tracking-tight leading-tight mb-2 break-words">
-            {t('heroTitle')}
-          </motion.h1>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-3xl sm:text-5xl lg:text-7xl font-extrabold text-primary tracking-tight leading-tight mb-6 break-words">
-            {t('heroTitle2')}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto mb-6">
+          {/* Hero text renders without an entrance animation: it is the LCP element. One h1 for SEO. */}
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6 break-words">
+            <span className="block text-foreground mb-2">{t('heroTitle')}</span>
+            <span className="block text-primary">{t('heroTitle2')}</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto mb-6">
             {t('heroSubtitle')}
-          </motion.p>
+          </p>
 
           {/* Trust signals */}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="flex flex-wrap items-center justify-center gap-4 mb-10 text-xs text-muted-foreground">
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="flex flex-wrap items-center justify-center gap-4 mb-10 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-primary" /> {L('No credit card required', 'Sin tarjeta de crédito')}</span>
             <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-primary" /> {L('7-day money-back guarantee', 'Garantía de devolución de 7 días')}</span>
             <span className="flex items-center gap-1.5"><Trash2 className="w-3.5 h-3.5 text-primary" /> {L('Files deleted after 1 hour', 'Archivos eliminados tras 1 hora')}</span>
-          </motion.div>
+          </m.div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="w-full px-4 sm:px-0 sm:w-auto">
+          <m.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="w-full px-4 sm:px-0 sm:w-auto">
             <Link to="/compress-pdf" className="block sm:inline-block w-full sm:w-auto">
               <Button size="lg" className="w-full sm:w-auto max-w-full bg-primary hover:bg-primary/90 hover:scale-[1.02] text-primary-foreground rounded-full px-8 text-base sm:text-lg font-bold shadow-lg shadow-primary/20 transition-all duration-300" style={{ height: '56px' }}>
                 {t('startFree')} <ArrowRight className="w-5 h-5 ml-2 flex-shrink-0" />
               </Button>
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

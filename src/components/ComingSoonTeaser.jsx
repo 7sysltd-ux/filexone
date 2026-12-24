@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 
 const MYSTERY_CARDS = [
@@ -24,14 +24,14 @@ function NotifyModal({ open, onClose }) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4"
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -74,8 +74,8 @@ function NotifyModal({ open, onClose }) {
                 </form>
               </>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
@@ -83,7 +83,7 @@ function NotifyModal({ open, onClose }) {
 
 function MysteryCard({ delay, badge }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: delay / 1000 + 0.2, duration: 0.4 }}
@@ -120,7 +120,7 @@ function MysteryCard({ delay, badge }) {
           <span className="text-xs font-semibold text-primary/70 tracking-widest uppercase">{badge}</span>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 

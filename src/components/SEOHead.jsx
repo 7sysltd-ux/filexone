@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useI18n } from '@/lib/i18n';
 import {
-  getPage, absUrl, alternates, buildJsonLd, OG_IMAGE, SITE_NAME,
+  getPage, absUrl, alternates, OG_IMAGE, SITE_NAME,
 } from '@/lib/seoRoutes';
 
 /** Copy (title, description, h1, path) of a page in the current language. */
@@ -24,7 +24,7 @@ function setMeta(name, content, prop = false) {
 
 /**
  * Sets title, meta tags, canonical, hreflang and JSON-LD for a page from src/lib/seoRoutes.js.
- * The same tags are written into the static HTML at build time by scripts/prerender.mjs.
+ * The same tags, plus JSON-LD, are written into the static HTML at build time by scripts/prerender.mjs.
  */
 export default function SEOHead({ id }) {
   const { lang } = useI18n();
@@ -64,14 +64,11 @@ export default function SEOHead({ id }) {
       document.head.appendChild(el);
     }
 
-    document.querySelectorAll('script[type="application/ld+json"]').forEach((el) => el.remove());
-    const jsonLd = buildJsonLd(page, l);
-    if (jsonLd) {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(jsonLd);
-      document.head.appendChild(script);
-    }
+    // JSON-LD is written into each page's static HTML at build time (scripts/prerender.mjs).
+    // After an in-app navigation it describes the previous page, so remove it.
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((el) => {
+      if (el.dataset.url !== canonical) el.remove();
+    });
   }, [id, lang]);
 
   return null;

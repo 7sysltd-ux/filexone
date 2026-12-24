@@ -2,7 +2,7 @@ import React from 'react';
 import Link from '@/components/LocalizedLink';
 import { Check, X, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import SEOHead from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
 
@@ -33,13 +33,13 @@ export default function VsIlovepdf() {
 
       <div className="max-w-3xl mx-auto px-4 py-12">
         {/* H1 */}
-        <motion.h1
+        <m.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-2xl sm:text-3xl font-extrabold text-foreground text-center mb-4 tracking-tight"
         >
           FileXone vs iLovePDF — The Best iLovePDF Alternative
-        </motion.h1>
+        </m.h1>
 
         <p className="text-center text-muted-foreground mb-10 max-w-xl mx-auto">
           If you're searching for a reliable <strong>iLovePDF alternative</strong>, FileXone offers more tools, zero ads, and a lower price. Here's how they compare.

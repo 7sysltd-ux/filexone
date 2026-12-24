@@ -35,8 +35,11 @@ export default function Footer() {
             {/* Brand + Company info */}
             <div>
               <img
-                src="/logo.png"
+                src="/logo-sm.png"
+                width="138"
+                height="36"
                 alt="FileXone"
+                loading="lazy"
                 className="h-9 w-auto"
               />
               <p className="text-xs text-muted-foreground mt-2 leading-relaxed">

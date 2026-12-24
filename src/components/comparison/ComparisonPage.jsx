@@ -3,20 +3,20 @@ import { useI18n } from '@/lib/i18n';
 import Link from '@/components/LocalizedLink';
 import { Button } from '@/components/ui/button';
 import { Check, X, ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 export default function ComparisonPage({ headlineKey, competitor, competitorPrice, ctaKey, rows }) {
   const { t } = useI18n();
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
-      <motion.h1
+      <m.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-2xl sm:text-3xl font-extrabold text-foreground text-center mb-10 tracking-tight"
       >
         {t(headlineKey)}
-      </motion.h1>
+      </m.h1>
 
       {/* Price comparison header */}
       <div className="flex justify-center gap-6 mb-8">

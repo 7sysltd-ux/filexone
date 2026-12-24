@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useL } from '@/lib/i18n';
 import Link from '@/components/LocalizedLink';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { CheckCircle2, Zap, Monitor, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/supabaseClient';
@@ -27,21 +27,21 @@ export default function Success() {
 
   return (
     <div className="min-h-[90vh] flex items-center justify-center px-4 py-12">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-md w-full text-center"
       >
         {/* Check animado */}
-        <motion.div
+        <m.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.1 }}
           className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6"
         >
           <CheckCircle2 className="w-12 h-12 text-primary" />
-        </motion.div>
+        </m.div>
 
         <h1 className="text-3xl font-extrabold text-foreground mb-2">
           {L("You're now Pro! 🎉", '¡Ya eres Pro! 🎉')}
@@ -83,7 +83,7 @@ export default function Success() {
             support@filexone.com
           </a>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

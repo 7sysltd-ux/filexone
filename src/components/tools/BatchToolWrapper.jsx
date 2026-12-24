@@ -1,6 +1,5 @@
 import React, { useState, useCallback } from 'react';
 import { useL } from '@/lib/i18n';
-import JSZip from 'jszip';
 import { X, Download, ArrowRight } from 'lucide-react';
 import Link from '@/components/LocalizedLink';
 import { useUsage } from '@/lib/useUsage';
@@ -59,6 +58,8 @@ export default function BatchToolWrapper({
   const [options, setOptions] = useState(defaultOptions);
   const [limitWarning, setLimitWarning] = useState(false);
   const [error, setError] = useState(null);
+  // Optional per-file messages returned by processFile as { note }
+  const [notes, setNotes] = useState([]);
   const [showUpgrade, setShowUpgrade] = useState(false);
 
   const handleFiles = useCallback((selected) => {
@@ -97,7 +98,9 @@ export default function BatchToolWrapper({
     setFileStatuses({ ...statuses });
 
     const results = [];
+    setNotes([]);
 
+    try {
     for (let i = 0; i < files.length; i++) {
       setCurrentIndex(i);
       setFileStatuses(prev => ({ ...prev, [i]: { progress: 0, status: 'processing' } }));
@@ -116,6 +119,8 @@ export default function BatchToolWrapper({
       setDownloadUrl(URL.createObjectURL(blob));
       setDownloadName(filename || singleOutputName);
     } else {
+      // Loaded only when several files are zipped together.
+      const { default: JSZip } = await import('jszip');
       const zip = new JSZip();
       results.forEach(({ blob, filename }) => {
         zip.file(filename, blob);
@@ -125,7 +130,13 @@ export default function BatchToolWrapper({
       setDownloadName(zipName);
     }
 
+    setNotes(results.map((r) => r.note).filter(Boolean));
     setState('done');
+    } catch (err) {
+      console.error('Batch processing failed:', err);
+      setError(err?.message || L('Processing failed', 'No se pudo procesar'));
+      setState('error');
+    }
   };
 
   const handleReset = () => {
@@ -135,6 +146,7 @@ export default function BatchToolWrapper({
     setDownloadUrl(null);
     setLimitWarning(false);
     setError(null);
+    setNotes([]);
   };
 
   const handleDownload = () => {
@@ -150,7 +162,7 @@ export default function BatchToolWrapper({
     return (
       <div className="max-w-2xl mx-auto px-4 py-6">
         <p className="text-center text-sm text-muted-foreground mb-4 font-medium">
-          Processing {currentIndex + 1} of {files.length} files…
+          {L(`Processing ${currentIndex + 1} of ${files.length} files…`, `Procesando ${currentIndex + 1} de ${files.length} archivos…`)}
         </p>
         <div className="bg-muted/30 rounded-2xl divide-y divide-border px-4">
           {files.map((file, i) => (
@@ -166,6 +178,20 @@ export default function BatchToolWrapper({
     );
   }
 
+  if (state === 'error') {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-8 flex flex-col items-center gap-4">
+        <div className="text-destructive text-center">
+          <p className="font-semibold mb-1">{L('Something went wrong', 'Algo ha salido mal')}</p>
+          <p className="text-sm text-muted-foreground">{error}</p>
+        </div>
+        <button onClick={handleReset} className="text-sm text-primary hover:underline mt-2">
+          {L('Try again →', 'Intentar de nuevo →')}
+        </button>
+      </div>
+    );
+  }
+
   if (state === 'done') {
     return (
       <div className="max-w-2xl mx-auto px-4 py-6 flex flex-col items-center gap-4">
@@ -174,6 +200,11 @@ export default function BatchToolWrapper({
             <FileRow key={i} file={file} progress={100} status="done" />
           ))}
         </div>
+        {notes.length > 0 && (
+          <ul className="w-full space-y-1 text-sm text-foreground bg-primary/5 border border-primary/20 rounded-xl px-4 py-3">
+            {notes.map((n, i) => <li key={i}>{n}</li>)}
+          </ul>
+        )}
         <Button
           onClick={handleDownload}
           size="lg"
