@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback } from 'react';
+import { langFromPath } from '@/lib/seoRoutes';
 
 const translations = {
   en: {
@@ -265,7 +266,8 @@ const translations = {
   },
 };
 
-function detectLanguage() {
+/** The language the visitor prefers: their saved choice, else the browser language. */
+export function preferredLanguage() {
   const saved = localStorage.getItem('filexone-lang');
   if (saved === 'en' || saved === 'es') return saved;
   const navLang = navigator.language || navigator.userLanguage || '';
@@ -273,13 +275,19 @@ function detectLanguage() {
   return 'en';
 }
 
+function detectLanguage() {
+  // The URL decides first (/es/... is Spanish), so the first render matches the page Google indexed.
+  return langFromPath(window.location.pathname) || preferredLanguage();
+}
+
 const I18nContext = createContext();
 
 export function I18nProvider({ children }) {
   const [lang, setLangState] = useState(() => detectLanguage());
 
-  const setLang = useCallback((newLang) => {
-    localStorage.setItem('filexone-lang', newLang);
+  // persist: false when the language comes from the URL rather than from the visitor's choice.
+  const setLang = useCallback((newLang, { persist = true } = {}) => {
+    if (persist) localStorage.setItem('filexone-lang', newLang);
     setLangState(newLang);
   }, []);
 
@@ -296,4 +304,9 @@ export function I18nProvider({ children }) {
 
 export function useI18n() {
   return useContext(I18nContext);
+}
+/** Inline bilingual text: const L = useL(); L('English', 'Español'). */
+export function useL() {
+  const { lang } = useContext(I18nContext);
+  return useCallback((en, es) => (lang === 'es' ? es : en), [lang]);
 }

@@ -1,64 +1,78 @@
 import { useEffect } from 'react';
+import { useI18n } from '@/lib/i18n';
+import {
+  getPage, absUrl, alternates, buildJsonLd, OG_IMAGE, SITE_NAME,
+} from '@/lib/seoRoutes';
 
-const BASE_URL = 'https://filexone.com';
+/** Copy (title, description, h1, path) of a page in the current language. */
+export function usePageCopy(id) {
+  const { lang } = useI18n();
+  const page = getPage(id);
+  return page?.[lang] || page?.en || {};
+}
 
-export default function SEOHead({ title, description, path = '/', jsonLd = null }) {
-  const canonical = `${BASE_URL}${path}`;
+function setMeta(name, content, prop = false) {
+  const attr = prop ? 'property' : 'name';
+  let el = document.querySelector(`meta[${attr}="${name}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, name);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+/**
+ * Sets title, meta tags, canonical, hreflang and JSON-LD for a page from src/lib/seoRoutes.js.
+ * The same tags are written into the static HTML at build time by scripts/prerender.mjs.
+ */
+export default function SEOHead({ id }) {
+  const { lang } = useI18n();
 
   useEffect(() => {
-    document.title = title;
+    const page = getPage(id);
+    if (!page) return;
+    const l = page[lang] ? lang : 'en';
+    const copy = page[l];
+    const canonical = absUrl(copy.path);
 
-    const setMeta = (name, content, prop = false) => {
-      const attr = prop ? 'property' : 'name';
-      let el = document.querySelector(`meta[${attr}="${name}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    const setLink = (rel, href) => {
-      let el = document.querySelector(`link[rel="${rel}"]`);
-      if (!el) {
-        el = document.createElement('link');
-        el.setAttribute('rel', rel);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('href', href);
-    };
-
-    setMeta('description', description);
+    document.title = copy.title;
+    document.documentElement.lang = l;
+    setMeta('description', copy.description);
     setMeta('robots', 'index, follow');
-
-    // Open Graph
-    setMeta('og:title', title, true);
-    setMeta('og:description', description, true);
+    setMeta('og:title', copy.title, true);
+    setMeta('og:description', copy.description, true);
     setMeta('og:url', canonical, true);
     setMeta('og:type', 'website', true);
-    setMeta('og:site_name', 'FileXone', true);
-    setMeta('og:image', 'https://filexone.com/og-image.png', true);
-
-    // Twitter Card
+    setMeta('og:site_name', SITE_NAME, true);
+    setMeta('og:locale', l === 'es' ? 'es_ES' : 'en_US', true);
+    setMeta('og:image', OG_IMAGE, true);
     setMeta('twitter:card', 'summary_large_image');
-    setMeta('twitter:title', title);
-    setMeta('twitter:description', description);
+    setMeta('twitter:title', copy.title);
+    setMeta('twitter:description', copy.description);
 
-    // Canonical
-    setLink('canonical', canonical);
+    document.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    const canonicalEl = document.createElement('link');
+    canonicalEl.rel = 'canonical';
+    canonicalEl.href = canonical;
+    document.head.appendChild(canonicalEl);
+    for (const alt of alternates(page)) {
+      const el = document.createElement('link');
+      el.rel = 'alternate';
+      el.hreflang = alt.hreflang;
+      el.href = alt.href;
+      document.head.appendChild(el);
+    }
 
-    // JSON-LD
-    const existingLd = document.querySelector('script[data-jsonld]');
-    if (existingLd) existingLd.remove();
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((el) => el.remove());
+    const jsonLd = buildJsonLd(page, l);
     if (jsonLd) {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
-      script.setAttribute('data-jsonld', 'true');
       script.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, canonical, jsonLd]);
+  }, [id, lang]);
 
   return null;
 }

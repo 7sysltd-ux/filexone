@@ -1,9 +1,10 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { useI18n } from '@/lib/i18n';
+import Link from '@/components/LocalizedLink';
+import { useI18n, useL } from '@/lib/i18n';
 import { tools } from '@/lib/toolsConfig';
 
 export default function Footer() {
+  const L = useL();
   const { t } = useI18n();
 
   return (
@@ -39,7 +40,7 @@ export default function Footer() {
                 className="h-9 w-auto"
               />
               <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                Fast, secure PDF tools for everyone.<br />No software to install.
+                {L('Fast, secure PDF tools for everyone.', 'Herramientas PDF rápidas y seguras para todos.')}<br />{L('No software to install.', 'Sin instalar programas.')}
               </p>
               <div className="text-xs text-muted-foreground mt-3 leading-relaxed">
                 <p className="font-semibold text-foreground">Northvanta LLC</p>
@@ -55,11 +56,11 @@ export default function Footer() {
 
             {/* Product */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground mb-3">Product</h4>
+              <h4 className="text-sm font-semibold text-foreground mb-3">{L('Product', 'Producto')}</h4>
               <ul className="space-y-2 text-xs text-muted-foreground">
                 <li><Link to="/pricing" className="hover:text-foreground transition-colors">{t('pricing')}</Link></li>
-                <li><Link to="/vs-smallpdf" className="hover:text-foreground transition-colors">FileXone vs Smallpdf</Link></li>
-                <li><Link to="/vs-adobe" className="hover:text-foreground transition-colors">FileXone vs Adobe Acrobat</Link></li>
+                <li><Link to="/vs-smallpdf" className="hover:text-foreground transition-colors">{L('FileXone vs Smallpdf', 'FileXone frente a Smallpdf')}</Link></li>
+                <li><Link to="/vs-adobe" className="hover:text-foreground transition-colors">{L('FileXone vs Adobe Acrobat', 'FileXone frente a Adobe Acrobat')}</Link></li>
               </ul>
             </div>
 
@@ -67,29 +68,29 @@ export default function Footer() {
             <div>
               <h4 className="text-sm font-semibold text-foreground mb-3">Legal</h4>
               <ul className="space-y-2 text-xs text-muted-foreground">
-                <li><Link to="/disclaimer" className="hover:text-foreground transition-colors">Disclaimer</Link></li>
-                <li><Link to="/terms" className="hover:text-foreground transition-colors">Terms of Service</Link></li>
-                <li><Link to="/cookie-policy" className="hover:text-foreground transition-colors">Cookie Policy</Link></li>
-                <li><Link to="/refund-policy" className="hover:text-foreground transition-colors">Refund Policy</Link></li>
-                <li><Link to="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/disclaimer" className="hover:text-foreground transition-colors">{L('Disclaimer', 'Aviso legal')}</Link></li>
+                <li><Link to="/terms" className="hover:text-foreground transition-colors">{L('Terms of Service', 'Términos del servicio')}</Link></li>
+                <li><Link to="/cookie-policy" className="hover:text-foreground transition-colors">{L('Cookie Policy', 'Política de cookies')}</Link></li>
+                <li><Link to="/refund-policy" className="hover:text-foreground transition-colors">{L('Refund Policy', 'Política de reembolso')}</Link></li>
+                <li><Link to="/privacy-policy" className="hover:text-foreground transition-colors">{L('Privacy Policy', 'Política de privacidad')}</Link></li>
               </ul>
             </div>
           </div>
 
           {/* Bottom bar */}
           <div className="border-t border-border pt-5 flex flex-col items-center gap-3">
-            <p className="text-xs text-muted-foreground">&copy; 2026 Northvanta LLC &middot; FileXone. All rights reserved.</p>
+            <p className="text-xs text-muted-foreground">&copy; 2026 Northvanta LLC &middot; FileXone. {L('All rights reserved.', 'Todos los derechos reservados.')}</p>
 
             <p className="text-xs text-muted-foreground text-center">
-              <Link to="/disclaimer" className="hover:text-foreground transition-colors">Disclaimer</Link>
+              <Link to="/disclaimer" className="hover:text-foreground transition-colors">{L('Disclaimer', 'Aviso legal')}</Link>
               {' | '}
-              <Link to="/terms" className="hover:text-foreground transition-colors">Terms & Conditions</Link>
+              <Link to="/terms" className="hover:text-foreground transition-colors">{L('Terms & Conditions', 'Términos y condiciones')}</Link>
               {' | '}
-              <Link to="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+              <Link to="/privacy-policy" className="hover:text-foreground transition-colors">{L('Privacy Policy', 'Política de privacidad')}</Link>
             </p>
 
             <p className="text-xs text-muted-foreground text-center">
-              Secure file processing &middot; HTTPS encrypted &middot; Files deleted after processing
+              {L('Secure file processing · HTTPS encrypted · Files deleted after processing', 'Procesamiento seguro · Cifrado HTTPS · Archivos eliminados tras procesarlos')}
             </p>
           </div>
         </div>

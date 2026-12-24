@@ -1,3 +1,4 @@
+import SEOHead from '@/components/SEOHead';
 import React from 'react';
 import { useI18n } from '@/lib/i18n';
 import ComparisonPage from '@/components/comparison/ComparisonPage';
@@ -6,6 +7,8 @@ export default function VsAdobe() {
   const { t } = useI18n();
 
   return (
+    <>
+    <SEOHead id="vsAdobe" />
     <ComparisonPage
       headlineKey="vsAdobeHeadline"
       competitor="Adobe Acrobat"
@@ -20,5 +23,6 @@ export default function VsAdobe() {
         { key: 'noAds', competitor: t('yes'), filexone: t('yes') },
       ]}
     />
+    </>
   );
 }

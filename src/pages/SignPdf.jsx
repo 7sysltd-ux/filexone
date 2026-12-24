@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, useL } from '@/lib/i18n';
 import SEOHead from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
 import { useUsage } from '@/lib/useUsage';
@@ -17,6 +17,7 @@ import { runIlovepdf } from '@/lib/ilovepdf';
 
 export default function SignPdf() {
   const { t } = useI18n();
+  const L = useL();
   const { canUse, consumeUse } = useUsage();
   const [file, setFile] = useState(null);
   const [state, setState] = useState('idle');
@@ -88,7 +89,7 @@ export default function SignPdf() {
       setDownloadUrl(url);
       setState('done');
     } catch (err) {
-      setError(err.message || 'Processing failed');
+      setError(err.message || L('Processing failed', 'No se pudo procesar'));
       setState('error');
     }
   };
@@ -103,22 +104,7 @@ export default function SignPdf() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <SEOHead
-        title="Sign PDF Online Free — Add Electronic Signature to PDF | FileXone"
-        description="Sign PDF documents online for free. Draw or type your electronic signature. No account required."
-        path="/sign-pdf"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF Signer",
-          "url": "https://filexone.com/sign-pdf",
-          "description": "Free online PDF signer. Add your electronic signature to any PDF document.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="signPdf" />
       <h1 className="text-xl sm:text-2xl font-bold text-foreground text-center mb-6 tracking-tight">
         {t('signPdfHeadline')}
       </h1>
@@ -165,7 +151,7 @@ export default function SignPdf() {
             </TabsContent>
             <TabsContent value="type">
               <Input
-                placeholder="Your name"
+                placeholder={L('Your name', 'Tu nombre')}
                 value={typedName}
                 onChange={(e) => setTypedName(e.target.value)}
                 className="text-center text-lg"
@@ -205,10 +191,10 @@ export default function SignPdf() {
       {state === 'error' && (
         <div className="flex flex-col items-center gap-4 py-8">
           <div className="text-destructive text-center">
-            <p className="font-semibold mb-1">Something went wrong</p>
+            <p className="font-semibold mb-1">{L('Something went wrong', 'Algo ha salido mal')}</p>
             <p className="text-sm text-muted-foreground">{error}</p>
           </div>
-          <button onClick={handleReset} className="text-sm text-primary hover:underline mt-2">Try again →</button>
+          <button onClick={handleReset} className="text-sm text-primary hover:underline mt-2">{L('Try again →', 'Intentar de nuevo →')}</button>
         </div>
       )}
 

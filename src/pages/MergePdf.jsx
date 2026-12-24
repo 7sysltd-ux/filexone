@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, useL } from '@/lib/i18n';
 import SEOHead from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
 import { useUsage } from '@/lib/useUsage';
@@ -11,7 +11,7 @@ import ProTip from '@/components/tools/ProTip';
 import UpgradeModal from '@/components/tools/UpgradeModal';
 import { Button } from '@/components/ui/button';
 import { GripVertical, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 import { runIlovepdf } from '@/lib/ilovepdf';
 
 const FREE_LIMIT = 3;
@@ -19,6 +19,7 @@ const PRO_LIMIT = 20;
 
 export default function MergePdf() {
   const { t } = useI18n();
+  const L = useL();
   const { canUse, consumeUse, isPro } = useUsage();
   const limit = isPro ? PRO_LIMIT : FREE_LIMIT;
   const [limitWarning, setLimitWarning] = useState(false);
@@ -59,7 +60,7 @@ export default function MergePdf() {
       setDownloadUrl(url);
       setState('done');
     } catch (err) {
-      setError(err.message || 'Processing failed');
+      setError(err.message || L('Processing failed', 'No se pudo procesar'));
       setState('error');
     }
   };
@@ -73,22 +74,7 @@ export default function MergePdf() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <SEOHead
-        title="Merge PDF Files Online Free — Combine PDFs in Seconds | FileXone"
-        description="Merge multiple PDF files into one online for free. Combine PDFs in seconds. No software needed."
-        path="/merge-pdf"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF Merger",
-          "url": "https://filexone.com/merge-pdf",
-          "description": "Free online PDF merger. Combine multiple PDFs into one file in seconds.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="merge" />
       <h1 className="text-xl sm:text-2xl font-bold text-foreground text-center mb-6 tracking-tight">
         {t('mergePdfHeadline')}
       </h1>
@@ -96,7 +82,7 @@ export default function MergePdf() {
       {state === 'idle' && (
         <>
           <p className="text-xs text-center text-muted-foreground mb-3">
-            Drop up to <span className="font-semibold text-primary">{FREE_LIMIT} PDFs (Free)</span> or{' '}
+            {L('Drop up to', 'Sube hasta')} <span className="font-semibold text-primary">{FREE_LIMIT} PDFs ({L('Free', 'gratis')})</span> {L('or', 'o')}{' '}
             <span className="font-semibold text-primary">{PRO_LIMIT} PDFs (Pro)</span>
           </p>
           {files.length > 0 && (
@@ -120,10 +106,10 @@ export default function MergePdf() {
           {limitWarning && (
             <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl flex items-start justify-between gap-3">
               <p className="text-sm text-amber-700 dark:text-amber-400">
-                Free plan allows {FREE_LIMIT} files at once. Upgrade to Pro for up to {PRO_LIMIT} files.
+                {L(`Free plan allows ${FREE_LIMIT} files at once. Upgrade to Pro for up to ${PRO_LIMIT} files.`, `El plan gratis permite ${FREE_LIMIT} archivos a la vez. Hazte Pro para procesar hasta ${PRO_LIMIT}.`)}
               </p>
               <Link to="/pricing" className="flex-shrink-0">
-                <Button size="sm" className="bg-primary text-primary-foreground rounded-lg h-7 text-xs px-3">Go Pro</Button>
+                <Button size="sm" className="bg-primary text-primary-foreground rounded-lg h-7 text-xs px-3">{L('Go Pro', 'Hazte Pro')}</Button>
               </Link>
             </div>
           )}
@@ -132,7 +118,7 @@ export default function MergePdf() {
               onClick={handleMerge}
               className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-11"
             >
-              {t('mergePdf')} ({files.length} files)
+              {t('mergePdf')} ({files.length} {L('files', 'archivos')})
             </Button>
           )}
           <PrivacyNote />
@@ -144,10 +130,10 @@ export default function MergePdf() {
       {state === 'error' && (
         <div className="flex flex-col items-center gap-4 py-8">
           <div className="text-destructive text-center">
-            <p className="font-semibold mb-1">Something went wrong</p>
+            <p className="font-semibold mb-1">{L('Something went wrong', 'Algo ha salido mal')}</p>
             <p className="text-sm text-muted-foreground">{error}</p>
           </div>
-          <button onClick={handleReset} className="text-sm text-primary hover:underline mt-2">Try again →</button>
+          <button onClick={handleReset} className="text-sm text-primary hover:underline mt-2">{L('Try again →', 'Intentar de nuevo →')}</button>
         </div>
       )}
 

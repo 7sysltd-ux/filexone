@@ -1,5 +1,6 @@
 import React from 'react';
-import SEOHead from '@/components/SEOHead';
+import { useL } from '@/lib/i18n';
+import SEOHead, { usePageCopy } from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
 import BatchToolWrapper from '@/components/tools/BatchToolWrapper';
 import { runIlovepdf } from '@/lib/ilovepdf';
@@ -14,26 +15,13 @@ async function convertFile(file, onProgress, options) {
 }
 
 export default function PdfToJpg() {
+  const copy = usePageCopy('pdfToJpg');
+  const L = useL();
   return (
     <>
-      <SEOHead
-        title="PDF to JPG Converter Free Online — Convert PDF Pages to Images | FileXone"
-        description="Convert PDF pages to JPG images online for free. High quality output. No installation needed."
-        path="/pdf-to-jpg"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF to JPG Converter",
-          "url": "https://filexone.com/pdf-to-jpg",
-          "description": "Free online PDF to JPG converter. Convert PDF pages to high quality images.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="pdfToJpg" />
       <h1 className="text-xl sm:text-2xl font-bold text-foreground text-center mt-6 mb-2 tracking-tight px-4">
-        PDF to JPG Converter Free
+        {copy.h1}
       </h1>
       <BatchToolWrapper
         accept=".pdf"
@@ -43,8 +31,8 @@ export default function PdfToJpg() {
         optionsRenderer={(options, setOptions) => (
           <div className="flex gap-3 justify-center">
             {[
-              { value: 'standard', label: 'Standard', desc: '150 DPI' },
-              { value: 'high', label: 'High Quality', desc: '300 DPI' },
+              { value: 'standard', label: L('Standard', 'Estándar'), desc: '150 DPI' },
+              { value: 'high', label: L('High Quality', 'Alta calidad'), desc: '300 DPI' },
             ].map(({ value, label, desc }) => (
               <button
                 key={value}

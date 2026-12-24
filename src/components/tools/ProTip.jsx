@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 import { useI18n } from '@/lib/i18n';
 import { Sparkles } from 'lucide-react';
 

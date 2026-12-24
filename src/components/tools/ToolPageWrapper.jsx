@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, useL } from '@/lib/i18n';
 import { useUsage } from '@/lib/useUsage';
 import { redirectToStripeCheckout } from '@/lib/stripe';
 import { useAuth } from '@/lib/AuthContext';
@@ -23,6 +23,7 @@ export default function ToolPageWrapper({
   outputFileName,
 }) {
   const { t } = useI18n();
+  const L = useL();
   const { canUse, consumeUse, remaining, isPro } = useUsage();
   const { isAuthenticated, openSignIn } = useAuth();
   const [state, setState] = useState('idle');
@@ -126,14 +127,14 @@ export default function ToolPageWrapper({
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-primary flex-shrink-0" />
                 <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground">Pro:</span> Process up to 20 files at once
+                  <span className="font-semibold text-foreground">Pro:</span> {L('Process up to 20 files at once', 'Procesa hasta 20 archivos a la vez')}
                 </p>
               </div>
               <button
                 onClick={handleGoPro}
                 className="flex-shrink-0 text-xs font-semibold text-primary hover:text-primary/80 transition-colors whitespace-nowrap"
               >
-                Go Pro →
+                {L('Go Pro →', 'Hazte Pro →')}
               </button>
             </div>
           )}
@@ -165,14 +166,14 @@ export default function ToolPageWrapper({
       {state === 'error' && (
         <div className="flex flex-col items-center gap-4 py-8">
           <div className="text-destructive text-center">
-            <p className="font-semibold mb-1">Something went wrong</p>
+            <p className="font-semibold mb-1">{L('Something went wrong', 'Algo ha salido mal')}</p>
             <p className="text-sm text-muted-foreground">{error}</p>
           </div>
           <button
             onClick={handleReset}
             className="text-sm text-primary hover:underline mt-2"
           >
-            Try again →
+            {L('Try again →', 'Intentar de nuevo →')}
           </button>
         </div>
       )}
@@ -181,7 +182,7 @@ export default function ToolPageWrapper({
         <div className="flex flex-col items-center gap-4 py-4">
           {remaining > 0 && (
             <div className="text-xs text-muted-foreground text-center px-4 py-2 bg-muted/30 rounded-lg">
-              {remaining === 1 ? t('useLeft') : t('usesLeft').replace('free uses left today', `${remaining} free uses left today`)}
+              {remaining} {remaining === 1 ? t('useLeft') : t('usesLeft')}
             </div>
           )}
           <DownloadButton fileName={outFileName} downloadUrl={downloadUrl} />
@@ -190,7 +191,7 @@ export default function ToolPageWrapper({
             onClick={handleReset}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors mt-2"
           >
-            ← Process another file
+            {L('← Process another file', '← Procesar otro archivo')}
           </button>
         </div>
       )}

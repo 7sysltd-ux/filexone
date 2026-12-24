@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useL } from '@/lib/i18n';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -9,6 +10,9 @@ import AuthModal from '@/components/AuthModal';
 import { I18nProvider } from '@/lib/i18n';
 
 import AppLayout from '@/components/layout/AppLayout';
+import SEOHead from '@/components/SEOHead';
+import LanguageSync from '@/components/LanguageSync';
+import { getPage } from '@/lib/seoRoutes';
 import ScrollToTop from '@/components/ScrollToTop';
 import Home from '@/pages/Home';
 import CompressPdf from '@/pages/CompressPdf';
@@ -40,6 +44,7 @@ import PdfToWordFree from '@/pages/PdfToWordFree';
 function Disclaimer() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
+      <SEOHead id="disclaimer" />
       <h1 className="text-3xl font-extrabold text-foreground mb-2 tracking-tight">Disclaimer</h1>
       <p className="text-sm text-muted-foreground mb-8">Last updated: April 13, 2026</p>
       <div className="prose prose-sm max-w-none space-y-6 text-foreground">
@@ -87,6 +92,7 @@ function Disclaimer() {
 
 // ─── Cookie Banner GDPR (inline — solo visible en países UE) ──────────────────
 function CookieBanner() {
+  const L = useL();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -122,17 +128,17 @@ function CookieBanner() {
             <span className="text-lg">🍪</span>
           </div>
           <div className="flex-1">
-            <h3 className="text-sm font-bold text-foreground mb-1">We use cookies</h3>
+            <h3 className="text-sm font-bold text-foreground mb-1">{L('We use cookies', 'Usamos cookies')}</h3>
             <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-              We use essential cookies to make FileXone work, and optional analytics cookies to understand how you use our tools so we can improve them. We never sell your data.{' '}
-              <Link to="/cookie-policy" className="text-primary hover:underline font-medium">Learn more</Link>
+              {L('We use essential cookies to make FileXone work, and optional analytics cookies to understand how you use our tools so we can improve them. We never sell your data.', 'Usamos cookies esenciales para que FileXone funcione y cookies de analítica opcionales para entender cómo usas nuestras herramientas y mejorarlas. Nunca vendemos tus datos.')}{' '}
+              <Link to="/cookie-policy" className="text-primary hover:underline font-medium">{L('Learn more', 'Más información')}</Link>
             </p>
             <div className="flex flex-wrap gap-2">
               <button onClick={() => accept(true)} className="px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold rounded-lg transition-colors">
-                Accept all
+                {L('Accept all', 'Aceptar todas')}
               </button>
               <button onClick={() => accept(false)} className="px-4 py-2 bg-muted hover:bg-muted/80 text-foreground text-xs font-semibold rounded-lg border border-border transition-colors">
-                Necessary only
+                {L('Necessary only', 'Solo las necesarias')}
               </button>
             </div>
           </div>
@@ -144,6 +150,14 @@ function CookieBanner() {
     </div>
   );
 }
+
+// Spanish URLs (/es/...) render the same pages; the language comes from the URL.
+const ES_PAGES = {
+  home: Home, compress: CompressPdf, pdfToWord: PdfToWord, merge: MergePdf, split: SplitPdf,
+  pdfToJpg: PdfToJpg, wordToPdf: WordToPdf, signPdf: SignPdf, organizePdf: OrganizePdf,
+  pdfToExcel: PdfToExcel, protectPdf: ProtectPdf, pdfToPowerpoint: PdfToPowerpoint,
+  webToPdf: WebToPdf, pricing: Pricing,
+};
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 const AuthenticatedApp = () => {
@@ -160,6 +174,7 @@ const AuthenticatedApp = () => {
   return (
     <>
       <ScrollToTop />
+      <LanguageSync />
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/" element={<Home />} />
@@ -188,6 +203,9 @@ const AuthenticatedApp = () => {
           <Route path="/vs-ilovepdf" element={<VsIlovepdf />} />
           <Route path="/compress-pdf-free" element={<CompressPdfFree />} />
           <Route path="/pdf-to-word-free" element={<PdfToWordFree />} />
+          {Object.entries(ES_PAGES).map(([id, Page]) => (
+            <Route key={id} path={getPage(id).es.path} element={<Page />} />
+          ))}
         </Route>
         <Route path="*" element={<PageNotFound />} />
       </Routes>

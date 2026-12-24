@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 import { Shield, Zap, Smartphone, FileText } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
@@ -45,22 +45,7 @@ export default function PdfToWordFree() {
 
   return (
     <>
-      <SEOHead
-        title="PDF to Word Free — Convert PDF to Editable Word Document Online | FileXone"
-        description="Convert PDF to Word for free online. No sign-up, no watermark. Get fully editable DOCX files in seconds. The best free PDF to Word converter."
-        path="/pdf-to-word-free"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'FileXone Free PDF to Word Converter',
-          url: 'https://filexone.com/pdf-to-word-free',
-          description: 'Free online PDF to Word converter. Get editable DOCX files with formatting preserved.',
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Web',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-          aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '3400' },
-        }}
-      />
+      <SEOHead id="pdfToWordFree" />
 
       <div className="max-w-2xl mx-auto px-4 py-8">
         {/* H1 */}

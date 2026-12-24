@@ -1,5 +1,6 @@
 import React from 'react';
-import SEOHead from '@/components/SEOHead';
+import { useL } from '@/lib/i18n';
+import SEOHead, { usePageCopy } from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
 import BatchToolWrapper from '@/components/tools/BatchToolWrapper';
 import { runIlovepdf } from '@/lib/ilovepdf';
@@ -13,26 +14,13 @@ async function compressFile(file, onProgress, options) {
 }
 
 export default function CompressPdf() {
+  const copy = usePageCopy('compress');
+  const L = useL();
   return (
     <>
-      <SEOHead
-        title="Compress PDF Online Free — Reduce PDF Size Without Losing Quality | FileXone"
-        description="Compress PDF files online for free. Reduce PDF size without losing quality. No installation needed."
-        path="/compress-pdf"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF Compressor",
-          "url": "https://filexone.com/compress-pdf",
-          "description": "Free online PDF compressor. Reduce PDF file size without losing quality.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="compress" />
       <h1 className="text-xl sm:text-2xl font-bold text-foreground text-center mt-6 mb-2 tracking-tight px-4">
-        Compress PDF Online Free
+        {copy.h1}
       </h1>
       <BatchToolWrapper
         accept=".pdf"
@@ -43,8 +31,8 @@ export default function CompressPdf() {
         optionsRenderer={(options, setOptions) => (
           <div className="flex gap-3 justify-center">
             {[
-              { value: 'recommended', label: 'Recommended', desc: 'Best balance' },
-              { value: 'extreme', label: 'Maximum', desc: 'Smallest file' },
+              { value: 'recommended', label: L('Recommended', 'Recomendada'), desc: L('Best balance', 'Mejor equilibrio') },
+              { value: 'extreme', label: L('Maximum', 'Máxima'), desc: L('Smallest file', 'Archivo más pequeño') },
             ].map(({ value, label, desc }) => (
               <button
                 key={value}

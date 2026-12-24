@@ -1,7 +1,10 @@
+import SEOHead from '@/components/SEOHead';
 import React from 'react';
 
 export default function CookiePolicy() {
   return (
+    <>
+    <SEOHead id="cookies" />
     <div className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-extrabold text-foreground mb-2 tracking-tight">Cookie Policy</h1>
       <p className="text-sm text-muted-foreground mb-8">Last updated: March 25, 2026</p>
@@ -72,5 +75,6 @@ export default function CookiePolicy() {
         </section>
       </div>
     </div>
+    </>
   );
 }

@@ -18,22 +18,7 @@ export default function ProtectPdf() {
 
   return (
     <>
-      <SEOHead
-        title="Protect PDF with Password Free Online | FileXone"
-        description="Add a password to your PDF online for free. Secure your documents instantly. No software needed."
-        path="/protect-pdf"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF Password Protector",
-          "url": "https://filexone.com/protect-pdf",
-          "description": "Free online PDF password protection. Secure your PDF documents instantly.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="protectPdf" />
       <ToolPageWrapper
         headlineKey="protectPdfHeadline"
       accept=".pdf"

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useL } from '@/lib/i18n';
+import Link from '@/components/LocalizedLink';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Zap, Monitor, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,7 @@ import { supabase } from '@/lib/supabaseClient';
 import { useAuth } from '@/lib/AuthContext';
 
 export default function Success() {
+  const L = useL();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -42,24 +44,24 @@ export default function Success() {
         </motion.div>
 
         <h1 className="text-3xl font-extrabold text-foreground mb-2">
-          You're now Pro! 🎉
+          {L("You're now Pro! 🎉", '¡Ya eres Pro! 🎉')}
         </h1>
 
         {user?.email && (
           <p className="text-muted-foreground text-sm mb-1">
-            Logged in as <span className="font-semibold text-foreground">{user.email}</span>
+            {L('Logged in as', 'Sesión iniciada como')} <span className="font-semibold text-foreground">{user.email}</span>
           </p>
         )}
 
         <p className="text-muted-foreground text-base mb-8">
-          Unlimited access is active on all your devices.
+          {L('Unlimited access is active on all your devices.', 'El acceso ilimitado está activo en todos tus dispositivos.')}
         </p>
 
         {/* CTA principal */}
         <Link to="/">
           <Button className="w-full h-13 text-base font-bold rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 py-4 mb-6">
             <Zap className="w-5 h-5 mr-2" />
-            Start using FileXone Pro →
+            {L('Start using FileXone Pro →', 'Empieza a usar FileXone Pro →')}
           </Button>
         </Link>
 
@@ -68,10 +70,10 @@ export default function Success() {
           <div className="flex items-center gap-2 mb-2">
             <Monitor className="w-4 h-4 text-muted-foreground" />
             <Smartphone className="w-4 h-4 text-muted-foreground" />
-            <span className="text-sm font-semibold text-foreground">Access from any device</span>
+            <span className="text-sm font-semibold text-foreground">{L('Access from any device', 'Accede desde cualquier dispositivo')}</span>
           </div>
           <p className="text-xs text-muted-foreground">
-            Go to <span className="font-semibold text-foreground">filexone.com</span> on any device and click <span className="font-semibold text-foreground">Sign In</span> with the same account you just used. Your Pro access will be there instantly.
+            {L('Go to', 'Entra en')} <span className="font-semibold text-foreground">filexone.com</span> {L('on any device and click', 'desde cualquier dispositivo y pulsa')} <span className="font-semibold text-foreground">{L('Sign In', 'Iniciar sesión')}</span> {L('with the same account you just used. Your Pro access will be there instantly.', 'con la misma cuenta que acabas de usar. Tu acceso Pro estará ahí al instante.')}
           </p>
         </div>
 

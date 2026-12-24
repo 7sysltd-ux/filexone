@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Check, FileDown, Shield, Zap, Smartphone } from 'lucide-react';
+import Link from '@/components/LocalizedLink';
+import { FileDown, Shield, Zap, Smartphone } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
 import ToolPageWrapper from '@/components/tools/ToolPageWrapper';
@@ -24,22 +24,7 @@ export default function CompressPdfFree() {
 
   return (
     <>
-      <SEOHead
-        title="Compress PDF Free Online — Reduce PDF File Size Instantly | FileXone"
-        description="Compress PDF files online for free. No sign-up, no watermark. Reduce PDF size by up to 90% while keeping quality. The fastest free PDF compressor."
-        path="/compress-pdf-free"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'FileXone Free PDF Compressor',
-          url: 'https://filexone.com/compress-pdf-free',
-          description: 'Free online PDF compressor. Reduce PDF file size by up to 90% instantly.',
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Web',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-          aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '2100' },
-        }}
-      />
+      <SEOHead id="compressFree" />
 
       <div className="max-w-2xl mx-auto px-4 py-8">
         {/* H1 */}

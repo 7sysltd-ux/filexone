@@ -1,3 +1,4 @@
+import SEOHead from '@/components/SEOHead';
 import React from 'react';
 import { useI18n } from '@/lib/i18n';
 import ComparisonPage from '@/components/comparison/ComparisonPage';
@@ -6,6 +7,8 @@ export default function VsSmallpdf() {
   const { t } = useI18n();
 
   return (
+    <>
+    <SEOHead id="vsSmallpdf" />
     <ComparisonPage
       headlineKey="vsSmallpdfHeadline"
       competitor="Smallpdf"
@@ -20,5 +23,6 @@ export default function VsSmallpdf() {
         { key: 'noAds', competitor: t('no'), filexone: t('yes') },
       ]}
     />
+    </>
   );
 }

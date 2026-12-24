@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 import { Check, X, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
@@ -29,18 +29,7 @@ const INTERNAL_LINKS = [
 export default function VsIlovepdf() {
   return (
     <>
-      <SEOHead
-        title="FileXone vs iLovePDF — Best iLovePDF Alternative in 2025 | FileXone"
-        description="Looking for an iLovePDF alternative? FileXone offers more tools, no ads, and costs less. Compare features and pricing side by side."
-        path="/vs-ilovepdf"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: 'FileXone vs iLovePDF',
-          url: 'https://filexone.com/vs-ilovepdf',
-          description: 'Detailed comparison between FileXone and iLovePDF. See why FileXone is the best iLovePDF alternative.',
-        }}
-      />
+      <SEOHead id="vsIlovepdf" />
 
       <div className="max-w-3xl mx-auto px-4 py-12">
         {/* H1 */}

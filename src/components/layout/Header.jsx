@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
-import { Link } from 'react-router-dom';
-import { useI18n } from '@/lib/i18n';
+import Link from '@/components/LocalizedLink';
+import { useI18n, useL } from '@/lib/i18n';
 import { useUsage } from '@/lib/useUsage';
 import { useAuth } from '@/lib/AuthContext';
 import UsageDots from './UsageDots';
@@ -10,6 +10,7 @@ import { redirectToStripeCheckout } from '@/lib/stripe';
 import { LogIn, LogOut } from 'lucide-react';
 
 function Header() {
+  const L = useL();
   const { t } = useI18n();
   const { remaining, isPro } = useUsage();
   const { isAuthenticated, user, logout, openSignIn } = useAuth();
@@ -55,14 +56,14 @@ function Header() {
               className="h-10 text-sm px-4 rounded-full font-semibold flex items-center gap-1.5"
             >
               <LogIn className="w-4 h-4" />
-              <span className="hidden sm:inline">Sign In</span>
+              <span className="hidden sm:inline">{L('Sign In', 'Iniciar sesión')}</span>
             </Button>
           )}
 
           {isAuthenticated && (
             <button
               onClick={() => logout?.()}
-              title={`Signed in as ${user?.email || 'User'}`}
+              title={L(`Signed in as ${user?.email || 'User'}`, `Sesión iniciada como ${user?.email || 'usuario'}`)}
               className="h-10 flex items-center gap-1.5 px-3 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-full"
             >
               <LogOut className="w-4 h-4" />

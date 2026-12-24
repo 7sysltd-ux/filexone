@@ -1,8 +1,11 @@
+import SEOHead from '@/components/SEOHead';
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 
 export default function RefundPolicy() {
   return (
+    <>
+    <SEOHead id="refund" />
     <div className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-extrabold text-foreground mb-2 tracking-tight">Refund Policy</h1>
       <p className="text-sm text-muted-foreground mb-8">Last updated: March 25, 2026</p>
@@ -69,5 +72,6 @@ export default function RefundPolicy() {
         </section>
       </div>
     </div>
+    </>
   );
 }

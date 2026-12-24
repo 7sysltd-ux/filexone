@@ -52,22 +52,7 @@ export default function PdfToExcel() {
 
   return (
     <>
-      <SEOHead
-        title="PDF to Excel Converter Free Online — Extract Tables from PDF | FileXone"
-        description="Convert PDF tables and data to Excel spreadsheets online for free. No sign-up required."
-        path="/pdf-to-excel"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF to Excel Converter",
-          "url": "https://filexone.com/pdf-to-excel",
-          "description": "Free online PDF to Excel converter. Extract tables and data from PDF to spreadsheet.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="pdfToExcel" />
       <ToolPageWrapper
         headlineKey="pdfToExcelHeadline"
         accept=".pdf"

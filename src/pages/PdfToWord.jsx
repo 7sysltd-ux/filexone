@@ -42,22 +42,7 @@ export default function PdfToWord() {
 
   return (
     <>
-      <SEOHead
-        title="PDF to Word Converter — Convert PDF to Editable DOCX Free | FileXone"
-        description="Convert PDF to Word online for free. Get editable DOCX files in seconds. No sign-up required."
-        path="/pdf-to-word"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF to Word Converter",
-          "url": "https://filexone.com/pdf-to-word",
-          "description": "Free online PDF to Word converter. Get editable DOCX files in seconds.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="pdfToWord" />
       <ToolPageWrapper
         headlineKey="pdfToWordHeadline"
         accept=".pdf"

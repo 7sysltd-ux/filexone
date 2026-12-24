@@ -49,22 +49,7 @@ export default function PdfToPowerpoint() {
 
   return (
     <>
-      <SEOHead
-        title="PDF to PowerPoint Free Online — Convert PDF to Editable PPTX | FileXone"
-        description="Convert PDF to PowerPoint slides online for free. Get editable PPTX files in seconds."
-        path="/pdf-to-powerpoint"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF to PowerPoint Converter",
-          "url": "https://filexone.com/pdf-to-powerpoint",
-          "description": "Free online PDF to PowerPoint converter. Get editable PPTX slides in seconds.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="pdfToPowerpoint" />
       <ToolPageWrapper
         headlineKey="pdfToPowerpointHeadline"
         accept=".pdf"

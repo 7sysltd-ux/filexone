@@ -1,6 +1,7 @@
+import SEOHead from '@/components/SEOHead';
 import React, { useEffect, useState } from 'react';
-import { useI18n } from '@/lib/i18n';
-import { Link } from 'react-router-dom';
+import { useI18n, useL } from '@/lib/i18n';
+import Link from '@/components/LocalizedLink';
 import { Button } from '@/components/ui/button';
 import { Check, ShieldCheck, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -8,6 +9,7 @@ import { useAuth } from '@/lib/AuthContext';
 import { redirectToStripeCheckout } from '@/lib/stripe';
 
 export default function Pricing() {
+  const L = useL();
   const { t } = useI18n();
   const { isAuthenticated, openSignIn } = useAuth();
   const [notice, setNotice] = useState(null);
@@ -44,23 +46,25 @@ export default function Pricing() {
 
   const testimonials = [
     {
-      quote: "I was paying $12/month to Smallpdf for 2 years. Switched to FileXone, same quality, saved $120 a year.",
+      quote: L("I was paying $12/month to Smallpdf for 2 years. Switched to FileXone, same quality, saved $120 a year.", "Pagué $12/mes a Smallpdf durante 2 años. Me cambié a FileXone: misma calidad y $120 menos al año."),
       name: "Mike T.",
-      role: "Freelance Designer, Austin TX"
+      role: L("Freelance Designer, Austin TX", "Diseñador freelance, Austin TX")
     },
     {
-      quote: "Found out iLovePDF was putting their name in my PDF metadata. Sent a contract to a client and they noticed. Never again.",
+      quote: L("Found out iLovePDF was putting their name in my PDF metadata. Sent a contract to a client and they noticed. Never again.", "Descubrí que iLovePDF ponía su nombre en los metadatos de mis PDF. Envié un contrato a un cliente y se dio cuenta. Nunca más."),
       name: "Sarah K.",
-      role: "Independent Consultant, New York"
+      role: L("Independent Consultant, New York", "Consultora independiente, Nueva York")
     },
     {
-      quote: "Adobe was overkill for what I needed. FileXone does everything I need for a third of the price.",
+      quote: L("Adobe was overkill for what I needed. FileXone does everything I need for a third of the price.", "Adobe era demasiado para lo que necesitaba. FileXone hace todo lo que necesito por un tercio del precio."),
       name: "James R.",
-      role: "Small Business Owner, Chicago"
+      role: L("Small Business Owner, Chicago", "Dueño de pequeño negocio, Chicago")
     },
   ];
 
   return (
+    <>
+    <SEOHead id="pricing" />
     <div className="max-w-3xl mx-auto px-4 py-12">
 
       {/* Header */}
@@ -72,13 +76,13 @@ export default function Pricing() {
       {/* Savings callout */}
       <div className="flex items-center justify-center mb-10">
         <span className="bg-primary/10 text-primary text-sm font-semibold px-4 py-2 rounded-full">
-          💰 Save $60/year vs Smallpdf · Save $192/year vs Adobe
+          {L('💰 Save $60/year vs Smallpdf · Save $192/year vs Adobe', '💰 Ahorra $60/año frente a Smallpdf · Ahorra $192/año frente a Adobe')}
         </span>
       </div>
 
       {notice === 'canceled' && (
         <div className="mb-8 p-4 rounded-xl bg-muted border border-border text-center">
-          <p className="text-sm text-muted-foreground">Payment was canceled. You can upgrade anytime.</p>
+          <p className="text-sm text-muted-foreground">{L('Payment was canceled. You can upgrade anytime.', 'El pago se canceló. Puedes pasarte a Pro cuando quieras.')}</p>
         </div>
       )}
 
@@ -117,20 +121,20 @@ export default function Pricing() {
                   onClick={handleCheckout}
                   className="w-full rounded-xl h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
                 >
-                  Start 3-Day Free Trial
+                  {L('Start 3-Day Free Trial', 'Empieza la prueba gratis de 3 días')}
                 </Button>
                 <Button
                   onClick={handleCheckout}
                   variant="outline"
                   className="w-full rounded-xl h-11 border-primary text-primary hover:bg-primary/5 font-semibold"
                 >
-                  Get Pro Now — No Trial
+                  {L('Get Pro Now — No Trial', 'Hazte Pro ya, sin prueba')}
                 </Button>
               </div>
             ) : (
               <Link to="/compress-pdf" className="block w-full">
                 <Button className="w-full rounded-xl h-11 bg-secondary hover:bg-secondary/80 text-secondary-foreground text-sm font-semibold">
-                  Start Free
+                  {L('Start Free', 'Empieza gratis')}
                 </Button>
               </Link>
             )}
@@ -149,24 +153,24 @@ export default function Pricing() {
           <ShieldCheck className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <p className="text-sm font-bold text-foreground mb-1">7-Day Money-Back Guarantee</p>
+          <p className="text-sm font-bold text-foreground mb-1">{L('7-Day Money-Back Guarantee', 'Garantía de devolución de 7 días')}</p>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Not happy with FileXone Pro? Email us within 7 days of your purchase and we'll refund you in full. No questions asked, no hoops to jump through. We're confident you'll love it — but if you don't, you pay nothing.
+            {L("Not happy with FileXone Pro? Email us within 7 days of your purchase and we'll refund you in full. No questions asked, no hoops to jump through. We're confident you'll love it — but if you don't, you pay nothing.", '¿No te convence FileXone Pro? Escríbenos en los 7 días siguientes a tu compra y te devolvemos todo el dinero. Sin preguntas ni complicaciones. Estamos seguros de que te va a encantar, pero si no es así, no pagas nada.')}
           </p>
         </div>
       </motion.div>
 
       {/* Why cheaper */}
       <div className="bg-muted/40 border border-border rounded-2xl p-5 mb-10 max-w-2xl mx-auto">
-        <p className="text-sm font-bold text-foreground mb-2">Why is FileXone cheaper than Smallpdf?</p>
+        <p className="text-sm font-bold text-foreground mb-2">{L('Why is FileXone cheaper than Smallpdf?', '¿Por qué FileXone es más barato que Smallpdf?')}</p>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Smallpdf raised millions in VC funding and has a large team with high overhead. FileXone is independently built and operated — no investors, no bloat, no massive marketing budget. We pass those savings directly to you. Same quality tools, honest pricing.
+          {L('Smallpdf raised millions in VC funding and has a large team with high overhead. FileXone is independently built and operated — no investors, no bloat, no massive marketing budget. We pass those savings directly to you. Same quality tools, honest pricing.', 'Smallpdf ha recaudado millones de inversores y tiene un equipo grande con muchos gastos. FileXone es un proyecto independiente: sin inversores, sin estructura inflada y sin enormes presupuestos de marketing. Ese ahorro te lo trasladamos a ti. Herramientas de la misma calidad, a un precio honesto.')}
         </p>
       </div>
 
       {/* Testimonials */}
       <div className="max-w-2xl mx-auto mb-8">
-        <h3 className="text-lg font-bold text-foreground text-center mb-6">What people say after switching</h3>
+        <h3 className="text-lg font-bold text-foreground text-center mb-6">{L('What people say after switching', 'Lo que dice la gente después de cambiarse')}</h3>
         <div className="space-y-4">
           {testimonials.map((t, i) => (
             <motion.div
@@ -190,5 +194,6 @@ export default function Pricing() {
 
       <p className="text-xs text-muted-foreground text-center mt-4">{t('pricingNote')}</p>
     </div>
+    </>
   );
 }

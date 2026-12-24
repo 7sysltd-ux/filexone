@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, useL } from '@/lib/i18n';
 import SEOHead from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
 import { useUsage } from '@/lib/useUsage';
@@ -15,6 +15,7 @@ import { runIlovepdf } from '@/lib/ilovepdf';
 
 export default function OrganizePdf() {
   const { t } = useI18n();
+  const L = useL();
   const { canUse, consumeUse } = useUsage();
   const [file, setFile] = useState(null);
   const [state, setState] = useState('idle');
@@ -68,7 +69,7 @@ export default function OrganizePdf() {
       setDownloadUrl(url);
       setState('done');
     } catch (err) {
-      setError(err.message || 'Processing failed');
+      setError(err.message || L('Processing failed', 'No se pudo procesar'));
       setState('error');
     }
   };
@@ -83,22 +84,7 @@ export default function OrganizePdf() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <SEOHead
-        title="Rotate & Organize PDF Pages Online Free | FileXone"
-        description="Rotate, reorder and delete PDF pages online for free. Organize your PDF in seconds."
-        path="/organize-pdf"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          "name": "FileXone PDF Organizer",
-          "url": "https://filexone.com/organize-pdf",
-          "description": "Free online PDF organizer. Rotate, reorder and delete PDF pages instantly.",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1250" }
-        }}
-      />
+      <SEOHead id="organizePdf" />
       <h1 className="text-xl sm:text-2xl font-bold text-foreground text-center mb-6 tracking-tight">
         {t('organizePdfHeadline')}
       </h1>
@@ -168,10 +154,10 @@ export default function OrganizePdf() {
       {state === 'error' && (
         <div className="flex flex-col items-center gap-4 py-8">
           <div className="text-destructive text-center">
-            <p className="font-semibold mb-1">Something went wrong</p>
+            <p className="font-semibold mb-1">{L('Something went wrong', 'Algo ha salido mal')}</p>
             <p className="text-sm text-muted-foreground">{error}</p>
           </div>
-          <button onClick={handleReset} className="text-sm text-primary hover:underline mt-2">Try again →</button>
+          <button onClick={handleReset} className="text-sm text-primary hover:underline mt-2">{L('Try again →', 'Intentar de nuevo →')}</button>
         </div>
       )}
 

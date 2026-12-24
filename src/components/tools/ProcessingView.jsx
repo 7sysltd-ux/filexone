@@ -1,14 +1,15 @@
 import React, { useEffect, useState, useRef, memo } from 'react';
+import { useL } from '@/lib/i18n';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const STAGES = [
-  { until: 15, label: 'Uploading file to secure servers...', icon: '⬆️' },
-  { until: 35, label: 'Analyzing document structure...', icon: '🔍' },
-  { until: 55, label: 'Converting pages...', icon: '⚙️' },
-  { until: 75, label: 'Applying formatting...', icon: '✨' },
-  { until: 90, label: 'Optimizing output...', icon: '🚀' },
-  { until: 99, label: 'Almost ready...', icon: '📦' },
-  { until: 100, label: 'Done!', icon: '✅' },
+  { until: 15, label: 'Uploading file to secure servers...', es: 'Subiendo el archivo a servidores seguros...', icon: '⬆️' },
+  { until: 35, label: 'Analyzing document structure...', es: 'Analizando la estructura del documento...', icon: '🔍' },
+  { until: 55, label: 'Converting pages...', es: 'Convirtiendo páginas...', icon: '⚙️' },
+  { until: 75, label: 'Applying formatting...', es: 'Aplicando formato...', icon: '✨' },
+  { until: 90, label: 'Optimizing output...', es: 'Optimizando el resultado...', icon: '🚀' },
+  { until: 99, label: 'Almost ready...', es: 'Casi listo...', icon: '📦' },
+  { until: 100, label: 'Done!', es: '¡Listo!', icon: '✅' },
 ];
 
 function getStage(pct) {
@@ -16,6 +17,7 @@ function getStage(pct) {
 }
 
 function ProcessingView({ message, progress = 0 }) {
+  const L = useL();
   const [displayPct, setDisplayPct] = useState(0);
   const [autoProgress, setAutoProgress] = useState(0);
   const intervalRef = useRef(null);
@@ -169,7 +171,7 @@ function ProcessingView({ message, progress = 0 }) {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.35 }}
           >
-            {stage.label}
+            {L(stage.label, stage.es)}
           </motion.p>
         </AnimatePresence>
 
@@ -186,7 +188,7 @@ function ProcessingView({ message, progress = 0 }) {
         </div>
 
         <p className="text-xs text-muted-foreground mt-1">
-          Your file is encrypted and deleted after 1 hour
+          {L('Your file is encrypted and deleted after 1 hour', 'Tu archivo está cifrado y se elimina tras 1 hora')}
         </p>
       </div>
     </div>

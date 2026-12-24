@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
+import { useL } from '@/lib/i18n';
 import { useAuth } from '@/lib/AuthContext';
 import { useUsage } from '@/lib/useUsage';
 import { redirectToStripeCheckout } from '@/lib/stripe';
 import { Loader2, CheckCircle2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 import { Button } from '@/components/ui/button';
 
 export default function Checkout() {
+  const L = useL();
   const { isAuthenticated, user, isLoadingAuth, openSignIn } = useAuth();
   const { isPro } = useUsage();
   const [error, setError] = useState(null);
@@ -27,7 +29,7 @@ export default function Checkout() {
 
     // Logged in + not Pro — fire Stripe checkout
     redirectToStripeCheckout().catch((err) => {
-      setError(err.message || 'Could not start checkout. Please try again.');
+      setError(err.message || L('Could not start checkout. Please try again.', 'No se pudo iniciar el pago. Inténtalo de nuevo.'));
     });
   }, [isAuthenticated, isLoadingAuth, isPro, user]);
 
@@ -39,13 +41,13 @@ export default function Checkout() {
           <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 className="w-8 h-8 text-primary" />
           </div>
-          <h2 className="text-2xl font-extrabold text-foreground mb-2">You're already Pro! ✓</h2>
+          <h2 className="text-2xl font-extrabold text-foreground mb-2">{L("You're already Pro! ✓", '¡Ya eres Pro! ✓')}</h2>
           <p className="text-muted-foreground text-sm mb-6">
-            Your account already has unlimited access to all FileXone tools. No need to pay again.
+            {L('Your account already has unlimited access to all FileXone tools. No need to pay again.', 'Tu cuenta ya tiene acceso ilimitado a todas las herramientas de FileXone. No hace falta pagar otra vez.')}
           </p>
           <Link to="/">
             <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-semibold">
-              Go to FileXone →
+              {L('Go to FileXone →', 'Ir a FileXone →')}
             </Button>
           </Link>
         </div>
@@ -57,9 +59,9 @@ export default function Checkout() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
         <div className="text-center">
-          <p className="text-destructive font-semibold mb-2">Something went wrong</p>
+          <p className="text-destructive font-semibold mb-2">{L('Something went wrong', 'Algo ha salido mal')}</p>
           <p className="text-sm text-muted-foreground mb-4">{error}</p>
-          <a href="/pricing" className="text-sm text-primary hover:underline">← Back to Pricing</a>
+          <a href="/pricing" className="text-sm text-primary hover:underline">{L('← Back to Pricing', '← Volver a precios')}</a>
         </div>
       </div>
     );
@@ -69,7 +71,7 @@ export default function Checkout() {
     <div className="min-h-[60vh] flex items-center justify-center px-4">
       <div className="text-center">
         <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
-        <p className="text-muted-foreground text-sm">Redirecting to secure checkout…</p>
+        <p className="text-muted-foreground text-sm">{L('Redirecting to secure checkout…', 'Redirigiendo al pago seguro…')}</p>
       </div>
     </div>
   );

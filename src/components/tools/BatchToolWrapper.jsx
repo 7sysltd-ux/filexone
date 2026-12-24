@@ -1,7 +1,8 @@
 import React, { useState, useCallback } from 'react';
+import { useL } from '@/lib/i18n';
 import JSZip from 'jszip';
 import { X, Download, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 import { useUsage } from '@/lib/useUsage';
 import DropZone from './DropZone';
 import PrivacyNote from './PrivacyNote';
@@ -46,6 +47,7 @@ export default function BatchToolWrapper({
   singleOutputName,
 }) {
   const { canUse, consumeUse, isPro } = useUsage();
+  const L = useL();
   const limit = isPro ? PRO_LIMIT : FREE_LIMIT;
 
   const [files, setFiles] = useState([]);
@@ -178,11 +180,11 @@ export default function BatchToolWrapper({
           className="w-full max-w-sm h-14 text-base font-semibold rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20"
         >
           <Download className="w-5 h-5 mr-2" />
-          Download All {files.length > 1 ? '(ZIP)' : ''}
+          {L('Download All', 'Descargar todo')} {files.length > 1 ? '(ZIP)' : ''}
         </Button>
         <ProTip />
         <button onClick={handleReset} className="text-sm text-muted-foreground hover:text-foreground transition-colors mt-1">
-          ← Process another file
+          {L('← Process another file', '← Procesar otro archivo')}
         </button>
       </div>
     );
@@ -191,7 +193,7 @@ export default function BatchToolWrapper({
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
       <p className="text-xs text-center text-muted-foreground mb-3">
-        Drop up to <span className="font-semibold text-primary">{FREE_LIMIT} PDFs (Free)</span> or{' '}
+        {L('Drop up to', 'Sube hasta')} <span className="font-semibold text-primary">{FREE_LIMIT} PDFs ({L('Free', 'gratis')})</span> {L('or', 'o')}{' '}
         <span className="font-semibold text-primary">{PRO_LIMIT} PDFs (Pro)</span>
       </p>
 
@@ -200,11 +202,11 @@ export default function BatchToolWrapper({
       {limitWarning && (
         <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl flex items-start justify-between gap-3">
           <p className="text-sm text-amber-700 dark:text-amber-400">
-            Free plan allows {FREE_LIMIT} files at once. Upgrade to Pro for up to {PRO_LIMIT} files.
+            {L(`Free plan allows ${FREE_LIMIT} files at once. Upgrade to Pro for up to ${PRO_LIMIT} files.`, `El plan gratis permite ${FREE_LIMIT} archivos a la vez. Hazte Pro para procesar hasta ${PRO_LIMIT}.`)}
           </p>
           <Link to="/pricing" className="flex-shrink-0">
             <Button size="sm" className="bg-primary text-primary-foreground rounded-lg h-7 text-xs px-3">
-              Go Pro
+              {L('Go Pro', 'Hazte Pro')}
             </Button>
           </Link>
         </div>
@@ -237,7 +239,7 @@ export default function BatchToolWrapper({
           onClick={handleProcess}
           className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl h-11 font-semibold"
         >
-          Process {files.length} file{files.length > 1 ? 's' : ''}
+          {L(`Process ${files.length} file${files.length > 1 ? 's' : ''}`, `Procesar ${files.length} archivo${files.length > 1 ? 's' : ''}`)}
           <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       )}

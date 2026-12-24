@@ -1,6 +1,6 @@
 import React from 'react';
 import { useI18n } from '@/lib/i18n';
-import { Link } from 'react-router-dom';
+import Link from '@/components/LocalizedLink';
 import { Button } from '@/components/ui/button';
 import { Check, X, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
