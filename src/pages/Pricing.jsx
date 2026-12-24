@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Check, ShieldCheck, Star } from 'lucide-react';
 import { m } from 'framer-motion';
 import { useAuth } from '@/lib/AuthContext';
-import { redirectToStripeCheckout } from '@/lib/stripe';
+import { redirectToStripeCheckout, checkoutReturnUrl, planAvailable, DEFAULT_PLAN, PLAN_PRICES, ANNUAL_SAVING } from '@/lib/stripe';
 
 export default function Pricing() {
   const L = useL();
@@ -19,30 +19,52 @@ export default function Pricing() {
     if (params.get('canceled') === '1') setNotice('canceled');
   }, []);
 
-  const handleCheckout = async () => {
+  const [billing, setBilling] = useState(DEFAULT_PLAN);
+  const showAnnual = planAvailable('annual');
+  const showPass = planAvailable('pass');
+
+  const handleCheckout = async (plan) => {
     if (isAuthenticated) {
-      await redirectToStripeCheckout();
+      await redirectToStripeCheckout(plan);
     } else {
-      openSignIn(`${window.location.origin}/checkout?type=direct`);
+      openSignIn(checkoutReturnUrl(plan));
     }
   };
 
+  const proFeatures = [t('proFeature1'), t('proFeature2'), t('proFeature3'), t('proFeature4'), t('proFeature5')];
   const plans = [
     {
+      id: 'free',
       name: t('free'),
       price: '$0',
       period: '',
       features: [t('freeFeature1'), t('freeFeature2'), t('freeFeature3'), t('freeFeature4')],
-      highlight: false,
     },
     {
+      id: 'pro',
       name: t('pro'),
-      price: '$7',
-      period: t('perMonth'),
-      features: [t('proFeature1'), t('proFeature2'), t('proFeature3'), t('proFeature4'), t('proFeature5')],
+      price: billing === 'annual' ? `$${PLAN_PRICES.annual.amount}` : `$${PLAN_PRICES.monthly.amount}`,
+      period: billing === 'annual' ? L('/year', '/año') : t('perMonth'),
+      subline: billing === 'annual'
+        ? L(`Just $${PLAN_PRICES.annual.perMonth.toFixed(2)}/month, billed yearly`, `Solo $${PLAN_PRICES.annual.perMonth.toFixed(2).replace('.', ',')}/mes, facturado al año`)
+        : L('3-day free trial, then billed monthly', 'Prueba gratis de 3 días; después, pago mensual'),
+      features: proFeatures,
       highlight: true,
     },
-  ];
+    showPass && {
+      id: 'pass',
+      name: L('7-Day Pass', 'Pase de 7 días'),
+      price: `$${PLAN_PRICES.pass.amount}`,
+      period: L('one-time', 'pago único'),
+      subline: L('For a one-off job. No subscription.', 'Para un trabajo puntual. Sin suscripción.'),
+      features: [
+        L('7 days of unlimited Pro', '7 días de Pro ilimitado'),
+        t('proFeature2'),
+        L('20 files at once', '20 archivos a la vez'),
+        L('Never renews — nothing to cancel', 'No se renueva: no hay nada que cancelar'),
+      ],
+    },
+  ].filter(Boolean);
 
   const testimonials = [
     {
@@ -65,7 +87,7 @@ export default function Pricing() {
   return (
     <>
     <SEOHead id="pricing" />
-    <div className="max-w-3xl mx-auto px-4 py-12">
+    <div className="max-w-5xl mx-auto px-4 py-12">
 
       {/* Header */}
       <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground text-center mb-2 tracking-tight">
@@ -87,10 +109,10 @@ export default function Pricing() {
       )}
 
       {/* Plans */}
-      <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-10">
+      <div className={`grid gap-6 mx-auto mb-10 ${plans.length === 3 ? 'md:grid-cols-3 max-w-5xl' : 'sm:grid-cols-2 max-w-2xl'}`}>
         {plans.map((plan, i) => (
           <m.div
-            key={plan.name}
+            key={plan.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
@@ -101,10 +123,31 @@ export default function Pricing() {
             }`}
           >
             <h2 className="text-lg font-bold text-foreground mb-1">{plan.name}</h2>
-            <div className="flex items-baseline gap-1 mb-6">
+            {plan.id === 'pro' && showAnnual && (
+              <div className="grid grid-cols-2 gap-1 p-1 mb-4 rounded-xl bg-muted text-sm font-semibold" role="group" aria-label={L('Billing period', 'Periodo de facturación')}>
+                {['monthly', 'annual'].map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => setBilling(b)}
+                    aria-pressed={billing === b}
+                    className={`rounded-lg py-1.5 transition-colors ${billing === b ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                  >
+                    {b === 'monthly' ? L('Monthly', 'Mensual') : (
+                      <>
+                        {L('Yearly', 'Anual')}{' '}
+                        <span className="text-primary">−{ANNUAL_SAVING}%</span>
+                      </>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="flex items-baseline gap-1">
               <span className="text-4xl font-extrabold font-mono text-foreground">{plan.price}</span>
               {plan.period && <span className="text-muted-foreground text-sm">{plan.period}</span>}
             </div>
+            <p className="text-xs text-muted-foreground mt-1 mb-6 min-h-[1rem]">{plan.subline}</p>
 
             <ul className="space-y-3 mb-6">
               {plan.features.map((feat) => (
@@ -115,22 +158,37 @@ export default function Pricing() {
               ))}
             </ul>
 
-            {plan.highlight ? (
+            {plan.id === 'pro' && billing === 'annual' ? (
+              <Button
+                onClick={() => handleCheckout('annual')}
+                className="w-full rounded-xl h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+              >
+                {L(`Get Pro Yearly — Save ${ANNUAL_SAVING}%`, `Hazte Pro anual: ahorra un ${ANNUAL_SAVING}%`)}
+              </Button>
+            ) : plan.id === 'pro' ? (
               <div className="flex flex-col gap-2">
                 <Button
-                  onClick={handleCheckout}
+                  onClick={() => handleCheckout('monthly')}
                   className="w-full rounded-xl h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
                 >
                   {L('Start 3-Day Free Trial', 'Empieza la prueba gratis de 3 días')}
                 </Button>
                 <Button
-                  onClick={handleCheckout}
+                  onClick={() => handleCheckout('monthly')}
                   variant="outline"
                   className="w-full rounded-xl h-11 border-primary text-primary hover:bg-primary/5 font-semibold"
                 >
                   {L('Get Pro Now — No Trial', 'Hazte Pro ya, sin prueba')}
                 </Button>
               </div>
+            ) : plan.id === 'pass' ? (
+              <Button
+                onClick={() => handleCheckout('pass')}
+                variant="outline"
+                className="w-full rounded-xl h-11 border-primary text-primary hover:bg-primary/5 font-semibold"
+              >
+                {L('Get the 7-Day Pass', 'Comprar el pase de 7 días')}
+              </Button>
             ) : (
               <Link to="/compress-pdf" className="block w-full">
                 <Button className="w-full rounded-xl h-11 bg-secondary hover:bg-secondary/80 text-secondary-foreground text-sm font-semibold">

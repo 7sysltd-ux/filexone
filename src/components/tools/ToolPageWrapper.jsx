@@ -1,8 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { useI18n, useL } from '@/lib/i18n';
 import { useUsage } from '@/lib/useUsage';
-import { redirectToStripeCheckout } from '@/lib/stripe';
-import { useAuth } from '@/lib/AuthContext';
 import DropZone from './DropZone';
 import ProcessingView from './ProcessingView';
 import DownloadButton from './DownloadButton';
@@ -25,7 +23,6 @@ export default function ToolPageWrapper({
   const { t } = useI18n();
   const L = useL();
   const { canUse, consumeUse, remaining, isPro } = useUsage();
-  const { isAuthenticated, openSignIn } = useAuth();
   const [state, setState] = useState('idle');
   const [files, setFiles] = useState([]);
   const [showUpgrade, setShowUpgrade] = useState(false);
@@ -93,13 +90,7 @@ export default function ToolPageWrapper({
     setDismissedUpgrade(true);
   }, []);
 
-  const handleGoPro = async () => {
-    if (isAuthenticated) {
-      await redirectToStripeCheckout();
-    } else {
-      openSignIn(`${window.location.origin}/checkout?type=direct`);
-    }
-  };
+  const handleGoPro = () => setShowUpgrade(true);
 
   const upgradeOpen = showUpgrade || (!canUse && state === 'idle' && !dismissedUpgrade);
   const outFileName = outputFileName || files[0]?.name || 'file.pdf';

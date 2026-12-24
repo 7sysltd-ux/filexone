@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useL } from '@/lib/i18n';
 import { useAuth } from '@/lib/AuthContext';
 import { useUsage } from '@/lib/useUsage';
-import { redirectToStripeCheckout } from '@/lib/stripe';
+import { redirectToStripeCheckout, normalizePlan } from '@/lib/stripe';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import Link from '@/components/LocalizedLink';
 import { Button } from '@/components/ui/button';
@@ -13,14 +13,16 @@ export default function Checkout() {
   const { isPro } = useUsage();
   const [error, setError] = useState(null);
 
-  const checkoutType = new URLSearchParams(window.location.search).get('type') || 'trial';
+  const params = new URLSearchParams(window.location.search);
+  const checkoutType = params.get('type') || 'trial';
+  const plan = normalizePlan(params.get('plan'));
 
   useEffect(() => {
     if (isLoadingAuth) return;
 
     if (!isAuthenticated) {
       // Not logged in — open sign-in modal
-      openSignIn(`${window.location.origin}/checkout?type=${checkoutType}`);
+      openSignIn(`${window.location.origin}/checkout?type=${checkoutType}&plan=${plan}`);
       return;
     }
 
@@ -28,7 +30,7 @@ export default function Checkout() {
     if (isPro) return;
 
     // Logged in + not Pro — fire Stripe checkout
-    redirectToStripeCheckout().catch((err) => {
+    redirectToStripeCheckout(plan).catch((err) => {
       setError(err.message || L('Could not start checkout. Please try again.', 'No se pudo iniciar el pago. Inténtalo de nuevo.'));
     });
   }, [isAuthenticated, isLoadingAuth, isPro, user]);

@@ -6,12 +6,14 @@ import { CheckCircle2, Zap, Monitor, Smartphone, Loader2, Clock } from 'lucide-r
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/supabaseClient';
 import { useAuth } from '@/lib/AuthContext';
+import { hasActivePro } from '@/lib/stripe';
 
 export default function Success() {
   const L = useL();
   const { user, isLoadingAuth, refreshProfile, openSignIn } = useAuth();
   // checking → active | pending (webhook not received yet) | guest (not signed in)
   const [status, setStatus] = useState('checking');
+  const [proUntil, setProUntil] = useState(null);
 
   // Pro is granted by the Stripe webhook on the server. Here we only wait for it.
   useEffect(() => {
@@ -20,8 +22,9 @@ export default function Success() {
     let cancelled = false;
     (async () => {
       for (let i = 0; i < 20 && !cancelled; i++) {
-        const { data } = await supabase.from('profiles').select('is_pro').eq('id', user.id).single();
-        if (data?.is_pro) {
+        const { data } = await supabase.from('profiles').select('is_pro, pro_until').eq('id', user.id).single();
+        if (hasActivePro(data)) {
+          setProUntil(data.pro_until);
           await refreshProfile?.();
           if (!cancelled) setStatus('active');
           return;
@@ -69,7 +72,8 @@ export default function Success() {
         )}
 
         <p className="text-muted-foreground text-base mb-8">
-          {active && L('Unlimited access is active on all your devices.', 'El acceso ilimitado está activo en todos tus dispositivos.')}
+          {active && !proUntil && L('Unlimited access is active on all your devices.', 'El acceso ilimitado está activo en todos tus dispositivos.')}
+          {active && proUntil && L(`Unlimited access is active on all your devices until ${new Date(proUntil).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}. Your pass will not renew.`, `El acceso ilimitado está activo en todos tus dispositivos hasta el ${new Date(proUntil).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' })}. Tu pase no se renueva.`)}
           {status === 'checking' && L('We are confirming your payment with Stripe. This usually takes a few seconds.', 'Estamos confirmando tu pago con Stripe. Suele tardar unos segundos.')}
           {status === 'pending' && L('Stripe has not confirmed the payment yet. Refresh this page in a minute; if Pro is still not active, email us and we will fix it right away.', 'Stripe aún no ha confirmado el pago. Recarga esta página en un minuto; si Pro sigue sin activarse, escríbenos y lo solucionamos enseguida.')}
           {status === 'guest' && L('Sign in with the email you used to pay and Pro will be active on your account.', 'Inicia sesión con el correo que usaste al pagar y tu cuenta tendrá Pro activado.')}

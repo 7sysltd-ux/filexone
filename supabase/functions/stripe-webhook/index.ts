@@ -1,4 +1,5 @@
 // Stripe webhook: the only place where Pro is granted or removed.
+// Plans: monthly and annual subscriptions, and a one-time 7-day pass.
 //
 // Deploy:  supabase functions deploy stripe-webhook --no-verify-jwt
 // Secret:  supabase secrets set STRIPE_WEBHOOK_SECRET=whsec_...
@@ -51,29 +52,63 @@ async function verifySignature(payload: string, header: string | null) {
   return signatures.some((s) => safeEqual(s, expected));
 }
 
+const PASS_DAYS = 7;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// A one-time payment (mode "payment") is the 7-day pass; a subscription checkout
+// gives Pro with no end date, kept in sync by the subscription events below.
+// A pass adds 7 days to any time left on an earlier pass, and does nothing to an
+// account that already has a subscription.
+function passEnd(currentUntil: string | null) {
+  const from = Math.max(Date.now(), currentUntil ? Date.parse(currentUntil) : 0);
+  return new Date(from + PASS_DAYS * DAY_MS).toISOString();
+}
+
+// Grants Pro to the accounts matching column = value. Returns how many matched.
+async function grantToProfiles(column: string, value: string, isPass: boolean, customer: string | null) {
+  const { data: rows, error } = await supabase
+    .from("profiles").select("id, is_pro, pro_until").eq(column, value);
+  if (error) throw error;
+  for (const row of rows ?? []) {
+    const subscribed = row.is_pro && !row.pro_until;
+    const fields: Record<string, unknown> = { is_pro: true, pro_activated_at: new Date().toISOString() };
+    if (!isPass) fields.pro_until = null;
+    else if (!subscribed) fields.pro_until = passEnd(row.pro_until);
+    if (customer) fields.stripe_customer_id = customer;
+    const { error: updateError } = await supabase.from("profiles").update(fields).eq("id", row.id);
+    if (updateError) throw updateError;
+  }
+  return rows?.length ?? 0;
+}
+
 // Grant Pro for a completed checkout: by account id, else by email, else keep it pending.
 async function grantFromCheckout(session: any) {
   const paid = session.payment_status === "paid" || session.payment_status === "no_payment_required";
   if (!paid) return "checkout not paid yet";
 
+  const isPass = session.mode === "payment";
+  const kind = isPass ? "7-day pass" : "subscription";
   const customer = typeof session.customer === "string" ? session.customer : session.customer?.id ?? null;
   const email = (session.customer_details?.email ?? session.customer_email ?? "").toLowerCase() || null;
-  const fields = { is_pro: true, pro_activated_at: new Date().toISOString(), stripe_customer_id: customer };
 
   const userId = session.client_reference_id;
-  if (userId && UUID.test(userId)) {
-    const { data, error } = await supabase.from("profiles").update(fields).eq("id", userId).select("id");
-    if (error) throw error;
-    if (data?.length) return `pro granted to account ${userId}`;
+  if (userId && UUID.test(userId) && await grantToProfiles("id", userId, isPass, customer)) {
+    return `${kind}: pro granted to account ${userId}`;
   }
   if (email) {
-    const { data, error } = await supabase.from("profiles").update(fields).eq("email", email).select("id");
-    if (error) throw error;
-    if (data?.length) return `pro granted by email`;
-    const { error: grantError } = await supabase
-      .from("pro_grants").upsert({ email, stripe_customer_id: customer });
+    if (await grantToProfiles("email", email, isPass, customer)) return `${kind}: pro granted by email`;
+
+    const { data: existing, error: readError } = await supabase
+      .from("pro_grants").select("stripe_customer_id, pro_until").eq("email", email).maybeSingle();
+    if (readError) throw readError;
+    const pendingSubscription = existing && !existing.pro_until;
+    const { error: grantError } = await supabase.from("pro_grants").upsert({
+      email,
+      stripe_customer_id: customer ?? existing?.stripe_customer_id ?? null,
+      pro_until: isPass && !pendingSubscription ? passEnd(existing?.pro_until ?? null) : null,
+    });
     if (grantError) throw grantError;
-    return "no account yet: pro stored for when this email signs up";
+    return `${kind}: no account yet, pro stored for when this email signs up`;
   }
   return "checkout has no account id or email";
 }
@@ -82,10 +117,18 @@ async function syncSubscription(sub: any, deleted: boolean) {
   const customer = typeof sub.customer === "string" ? sub.customer : sub.customer?.id;
   if (!customer) return "subscription without customer";
   const isPro = !deleted && PRO_STATUSES.has(sub.status);
-  const { data, error } = await supabase
-    .from("profiles").update({ is_pro: isPro }).eq("stripe_customer_id", customer).select("id");
+
+  let query = supabase.from("profiles")
+    .update(isPro ? { is_pro: true, pro_until: null } : { is_pro: false })
+    .eq("stripe_customer_id", customer);
+  // Ending a subscription leaves alone an account with a 7-day pass still running.
+  if (!isPro) query = query.or(`pro_until.is.null,pro_until.lt.${new Date().toISOString()}`);
+  const { data, error } = await query.select("id");
   if (error) throw error;
-  if (!isPro) await supabase.from("pro_grants").delete().eq("stripe_customer_id", customer);
+
+  if (!isPro) {
+    await supabase.from("pro_grants").delete().eq("stripe_customer_id", customer).is("pro_until", null);
+  }
   return `subscription ${sub.status}: is_pro=${isPro} for ${data?.length ?? 0} account(s)`;
 }
 

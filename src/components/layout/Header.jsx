@@ -6,7 +6,6 @@ import { useAuth } from '@/lib/AuthContext';
 import UsageDots from './UsageDots';
 import LanguageToggle from './LanguageToggle';
 import { Button } from '@/components/ui/button';
-import { redirectToStripeCheckout } from '@/lib/stripe';
 import { LogIn, LogOut } from 'lucide-react';
 
 function Header() {
@@ -19,13 +18,6 @@ function Header() {
     openSignIn(window.location.href);
   };
 
-  const handleGoPro = async () => {
-    if (isAuthenticated) {
-      await redirectToStripeCheckout();
-    } else {
-      openSignIn(`${window.location.origin}/checkout?type=direct`);
-    }
-  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-background/90 backdrop-blur-md border-b border-border/50">
@@ -75,11 +67,11 @@ function Header() {
 
           {!isPro && (
             <Button
+              asChild
               size="sm"
-              onClick={handleGoPro}
               className="h-10 text-sm px-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold"
             >
-              {t('goPro')}
+              <Link to="/pricing">{t('goPro')}</Link>
             </Button>
           )}
 

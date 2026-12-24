@@ -17,7 +17,7 @@ export default function TermsOfService() {
 
         <section>
           <h2 className="text-lg font-bold mb-2">2. Description of Service</h2>
-          <p className="text-muted-foreground leading-relaxed">FileXone provides online PDF tools including compression, conversion, merging, splitting, and other document processing features. The Service is offered on a freemium model: a limited free tier and a paid Pro subscription at $7/month.</p>
+          <p className="text-muted-foreground leading-relaxed">FileXone provides online PDF tools including compression, conversion, merging, splitting, and other document processing features. The Service is offered on a freemium model: a limited free tier and a paid Pro plan, available as a monthly subscription ($7/month), a yearly subscription ($49/year) or a one-time 7-Day Pass ($5).</p>
         </section>
 
         <section>
@@ -27,14 +27,15 @@ export default function TermsOfService() {
 
         <section>
           <h2 className="text-lg font-bold mb-2">4. Subscriptions and Billing</h2>
-          <p className="text-muted-foreground leading-relaxed mb-2">The Pro plan is billed at <strong>$7.00 USD per month</strong> via Stripe. By subscribing:</p>
+          <p className="text-muted-foreground leading-relaxed mb-2">Pro is billed via Stripe at <strong>$7.00 USD per month</strong> or <strong>$49.00 USD per year</strong>. By subscribing:</p>
           <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
-            <li>You authorize us to charge your payment method monthly until you cancel</li>
+            <li>You authorize us to charge your payment method each month or each year, according to the plan you chose, until you cancel</li>
             <li>Subscriptions auto-renew unless canceled at least 24 hours before the renewal date</li>
             <li>You can cancel at any time from your account settings or by contacting support</li>
             <li>No partial-month refunds are provided unless required by law</li>
             <li>Prices may change with 30 days' notice via email</li>
           </ul>
+          <p className="text-muted-foreground leading-relaxed mt-2">The <strong>7-Day Pass</strong> is a one-time payment of $5.00 USD that gives Pro access for 7 days from purchase. It does not renew and is never charged again. Buying another pass adds 7 more days.</p>
         </section>
 
         <section>

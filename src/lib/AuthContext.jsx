@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
+import { hasActivePro } from '@/lib/stripe';
 import { supabase } from '@/lib/supabaseClient';
 
 const AuthContext = createContext();
@@ -88,7 +89,8 @@ export const AuthProvider = ({ children }) => {
     id: user.id,
     email: user.email,
     full_name: user.user_metadata?.full_name || user.user_metadata?.name || profile?.full_name || '',
-    is_pro: profile?.is_pro || false,
+    is_pro: hasActivePro(profile),
+    pro_until: profile?.pro_until || null,
   } : null;
 
   return (
