@@ -2,6 +2,7 @@ import React from 'react';
 import { useL } from '@/lib/i18n';
 import SEOHead, { usePageCopy } from '@/components/SEOHead';
 import ToolSEOContent from '@/components/tools/ToolSEOContent';
+import CompressSizeLinks from '@/components/tools/CompressSizeLinks';
 import BatchToolWrapper from '@/components/tools/BatchToolWrapper';
 import { runIlovepdf } from '@/lib/ilovepdf';
 
@@ -50,6 +51,7 @@ export default function CompressPdf() {
           </div>
         )}
       />
+      <CompressSizeLinks current="compress" />
       <ToolSEOContent toolKey="compress" />
     </>
   );

@@ -4,7 +4,7 @@ import { useI18n, useL } from '@/lib/i18n';
 import Link from '@/components/LocalizedLink';
 import { Button } from '@/components/ui/button';
 import { Check, ShieldCheck, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useAuth } from '@/lib/AuthContext';
 import { redirectToStripeCheckout } from '@/lib/stripe';
 
@@ -89,7 +89,7 @@ export default function Pricing() {
       {/* Plans */}
       <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-10">
         {plans.map((plan, i) => (
-          <motion.div
+          <m.div
             key={plan.name}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -138,12 +138,12 @@ export default function Pricing() {
                 </Button>
               </Link>
             )}
-          </motion.div>
+          </m.div>
         ))}
       </div>
 
       {/* 7-day guarantee */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
@@ -158,7 +158,7 @@ export default function Pricing() {
             {L("Not happy with FileXone Pro? Email us within 7 days of your purchase and we'll refund you in full. No questions asked, no hoops to jump through. We're confident you'll love it — but if you don't, you pay nothing.", '¿No te convence FileXone Pro? Escríbenos en los 7 días siguientes a tu compra y te devolvemos todo el dinero. Sin preguntas ni complicaciones. Estamos seguros de que te va a encantar, pero si no es así, no pagas nada.')}
           </p>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Why cheaper */}
       <div className="bg-muted/40 border border-border rounded-2xl p-5 mb-10 max-w-2xl mx-auto">
@@ -173,7 +173,7 @@ export default function Pricing() {
         <h3 className="text-lg font-bold text-foreground text-center mb-6">{L('What people say after switching', 'Lo que dice la gente después de cambiarse')}</h3>
         <div className="space-y-4">
           {testimonials.map((t, i) => (
-            <motion.div
+            <m.div
               key={i}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -187,7 +187,7 @@ export default function Pricing() {
               </div>
               <p className="text-sm text-foreground italic mb-2">"{t.quote}"</p>
               <p className="text-xs text-muted-foreground font-semibold">{t.name} — {t.role}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback, memo } from 'react';
 import { Upload, FileIcon } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 function DropZone({ accept = '.pdf', multiple = false, onFiles, promptKey = 'uploadPrompt' }) {
   const { t } = useI18n();
@@ -80,7 +80,7 @@ function DropZone({ accept = '.pdf', multiple = false, onFiles, promptKey = 'upl
 
       <AnimatePresence mode="wait">
         {files.length === 0 ? (
-          <motion.div
+          <m.div
             key="empty"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -100,9 +100,9 @@ function DropZone({ accept = '.pdf', multiple = false, onFiles, promptKey = 'upl
             <p className="text-xs text-muted-foreground/60 font-mono">
               {accept.toUpperCase().replace(/\./g, '').replace(/,/g, ', ')}
             </p>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key="files"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -121,7 +121,7 @@ function DropZone({ accept = '.pdf', multiple = false, onFiles, promptKey = 'upl
             <p className="text-xs text-muted-foreground mt-1">
               {t(promptKey)}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

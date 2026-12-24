@@ -7,8 +7,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  PAGES, SITE_NAME, OG_IMAGE, absUrl, alternates, buildJsonLd, localizePath,
+  PAGES, SITE_NAME, OG_IMAGE, absUrl, alternates, localizePath,
 } from '../src/lib/seoRoutes.js';
+import { buildJsonLd } from '../src/lib/seoJsonLd.js';
 import { TOOL_DATA, BENEFITS, UI_TEXT } from '../src/lib/seoContent.js';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -49,7 +50,7 @@ function headTags(page, lang) {
     `<meta name="twitter:description" content="${esc(c.description)}" />`,
   ];
   const ld = buildJsonLd(page, lang);
-  if (ld) tags.push(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
+  if (ld) tags.push(`<script type="application/ld+json" data-url="${url}">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
   return tags.map((t) => `    ${t}`).join('\n');
 }
 
@@ -57,7 +58,8 @@ function toolSections(page, lang) {
   const data = TOOL_DATA[page.toolKey]?.[lang];
   if (!data) return '';
   const ui = UI_TEXT[lang];
-  return `
+  return `${data.intro ? `
+      <p class="mt-4 text-sm">${esc(data.intro)}</p>` : ''}
       <section class="mt-8">
         <h2 class="text-base font-bold mb-3">${esc(data.howTitle)}</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm">
@@ -85,8 +87,8 @@ function body(page, lang) {
   return `
     <div class="max-w-4xl mx-auto px-4 py-10 text-foreground">
       <p><a class="font-bold" href="${localizePath('/', lang)}">${SITE_NAME}</a></p>
-      <h1 class="text-2xl font-bold mt-6 mb-2">${esc(c.h1)}</h1>
-      <p class="text-muted-foreground">${esc(c.description)}</p>${page.type === 'tool' ? toolSections(page, lang) : ''}
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-center mt-8 mb-4">${esc(c.h1)}</h1>
+      <p class="text-lg text-muted-foreground text-center">${esc(c.description)}</p>${page.type === 'tool' ? toolSections(page, lang) : ''}
       <nav class="mt-10" aria-label="${NAV_LABEL[lang]}">
         <h2 class="text-base font-bold mb-3">${NAV_LABEL[lang]}</h2>
         <ul class="grid grid-cols-2 gap-2 text-sm">

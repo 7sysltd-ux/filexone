@@ -10,31 +10,33 @@
     <meta property="og:description" content="Compress, convert, merge, sign and more. All PDF tools in one place for just $7/month." />
     <meta property="og:type" content="website" />
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-P9T2W29H');</script>
-    <!-- End Google Tag Manager -->
-
-    <!-- OddBytes Global Tag -->
+    <!-- Tracking tags (Google Tag Manager GTM-P9T2W29H, OddBytes) load after the page is
+         visible: on the first interaction, or 3 s after load, whichever comes first.
+         Same tags as before; they no longer delay the first paint. -->
     <script>
-      (function (w, d, s, n, i) {
-         w[n] = w[n] || [];
-         w[n].push({
-             'ts': new Date().getTime(),
-             event: 'tm'
-         });
-         var f = d.getElementsByTagName(s)[0],
-                 j = d.createElement(s),
-                 dl = n != 'pmq' ? '?d=' + n : '';
-         j.async = true;
-         j.src = 'https://static.synccake.com/tm/' + i + '.js' + dl;
-         f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'pmq', '2GBE3DG11DE4GE0A96242');
+      (function () {
+        var done = false;
+        function loadTags() {
+          if (done) return; done = true;
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-P9T2W29H');
+          (function (w, d, s, n, i) {
+            w[n] = w[n] || [];
+            w[n].push({ 'ts': new Date().getTime(), event: 'tm' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = n != 'pmq' ? '?d=' + n : '';
+            j.async = true; j.src = 'https://static.synccake.com/tm/' + i + '.js' + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'pmq', '2GBE3DG11DE4GE0A96242');
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) {
+          window.addEventListener(e, loadTags, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () { setTimeout(loadTags, 3000); });
+      })();
     </script>
-    <!-- End OddBytes Global Tag -->
 
   </head>
   <body>

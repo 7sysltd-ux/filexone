@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useL } from '@/lib/i18n';
 import { Toaster } from "@/components/ui/toaster"
-import { QueryClientProvider } from '@tanstack/react-query'
-import { queryClientInstance } from '@/lib/query-client'
+import { LazyMotion, domAnimation } from 'framer-motion';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -12,33 +11,35 @@ import { I18nProvider } from '@/lib/i18n';
 import AppLayout from '@/components/layout/AppLayout';
 import SEOHead from '@/components/SEOHead';
 import LanguageSync from '@/components/LanguageSync';
-import { getPage } from '@/lib/seoRoutes';
+import { PAGES, findByPath } from '@/lib/seoRoutes';
 import ScrollToTop from '@/components/ScrollToTop';
+import { lazyPage } from '@/lib/lazyPage';
 import Home from '@/pages/Home';
-import CompressPdf from '@/pages/CompressPdf';
-import PdfToWord from '@/pages/PdfToWord';
-import MergePdf from '@/pages/MergePdf';
-import SplitPdf from '@/pages/SplitPdf';
-import PdfToJpg from '@/pages/PdfToJpg';
-import WordToPdf from '@/pages/WordToPdf';
-import SignPdf from '@/pages/SignPdf';
-import OrganizePdf from '@/pages/OrganizePdf';
-import Pricing from '@/pages/Pricing';
-import VsSmallpdf from '@/pages/VsSmallpdf';
-import VsAdobe from '@/pages/VsAdobe';
-import PdfToExcel from '@/pages/PdfToExcel';
-import ProtectPdf from '@/pages/ProtectPdf';
-import PrivacyPolicy from '@/pages/legal/PrivacyPolicy';
-import TermsOfService from '@/pages/legal/TermsOfService';
-import CookiePolicy from '@/pages/legal/CookiePolicy';
-import RefundPolicy from '@/pages/legal/RefundPolicy';
-import Success from '@/pages/Success';
-import Checkout from '@/pages/Checkout';
-import PdfToPowerpoint from '@/pages/PdfToPowerpoint';
-import WebToPdf from '@/pages/WebToPdf';
-import VsIlovepdf from '@/pages/VsIlovepdf';
-import CompressPdfFree from '@/pages/CompressPdfFree';
-import PdfToWordFree from '@/pages/PdfToWordFree';
+const CompressPdf = lazyPage(() => import('@/pages/CompressPdf'));
+const PdfToWord = lazyPage(() => import('@/pages/PdfToWord'));
+const MergePdf = lazyPage(() => import('@/pages/MergePdf'));
+const SplitPdf = lazyPage(() => import('@/pages/SplitPdf'));
+const PdfToJpg = lazyPage(() => import('@/pages/PdfToJpg'));
+const WordToPdf = lazyPage(() => import('@/pages/WordToPdf'));
+const SignPdf = lazyPage(() => import('@/pages/SignPdf'));
+const OrganizePdf = lazyPage(() => import('@/pages/OrganizePdf'));
+const Pricing = lazyPage(() => import('@/pages/Pricing'));
+const VsSmallpdf = lazyPage(() => import('@/pages/VsSmallpdf'));
+const VsAdobe = lazyPage(() => import('@/pages/VsAdobe'));
+const PdfToExcel = lazyPage(() => import('@/pages/PdfToExcel'));
+const ProtectPdf = lazyPage(() => import('@/pages/ProtectPdf'));
+const PrivacyPolicy = lazyPage(() => import('@/pages/legal/PrivacyPolicy'));
+const TermsOfService = lazyPage(() => import('@/pages/legal/TermsOfService'));
+const CookiePolicy = lazyPage(() => import('@/pages/legal/CookiePolicy'));
+const RefundPolicy = lazyPage(() => import('@/pages/legal/RefundPolicy'));
+const Success = lazyPage(() => import('@/pages/Success'));
+const Checkout = lazyPage(() => import('@/pages/Checkout'));
+const PdfToPowerpoint = lazyPage(() => import('@/pages/PdfToPowerpoint'));
+const WebToPdf = lazyPage(() => import('@/pages/WebToPdf'));
+const VsIlovepdf = lazyPage(() => import('@/pages/VsIlovepdf'));
+const CompressPdfFree = lazyPage(() => import('@/pages/CompressPdfFree'));
+const PdfToWordFree = lazyPage(() => import('@/pages/PdfToWordFree'));
+const CompressToSize = lazyPage(() => import('@/pages/CompressToSize'));
 
 // ─── Disclaimer (inline — no requiere archivo separado) ───────────────────────
 function Disclaimer() {
@@ -130,8 +131,8 @@ function CookieBanner() {
           <div className="flex-1">
             <h3 className="text-sm font-bold text-foreground mb-1">{L('We use cookies', 'Usamos cookies')}</h3>
             <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-              {L('We use essential cookies to make FileXone work, and optional analytics cookies to understand how you use our tools so we can improve them. We never sell your data.', 'Usamos cookies esenciales para que FileXone funcione y cookies de analítica opcionales para entender cómo usas nuestras herramientas y mejorarlas. Nunca vendemos tus datos.')}{' '}
-              <Link to="/cookie-policy" className="text-primary hover:underline font-medium">{L('Learn more', 'Más información')}</Link>
+              {L('Essential cookies keep FileXone working; optional analytics help us improve it. We never sell your data.', 'Las cookies esenciales hacen funcionar FileXone y las de analítica, opcionales, nos ayudan a mejorarlo. Nunca vendemos tus datos.')}{' '}
+              <Link to="/cookie-policy" className="text-primary hover:underline font-medium">{L('Cookie policy', 'Política de cookies')}</Link>
             </p>
             <div className="flex flex-wrap gap-2">
               <button onClick={() => accept(true)} className="px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold rounded-lg transition-colors">
@@ -151,25 +152,42 @@ function CookieBanner() {
   );
 }
 
-// Spanish URLs (/es/...) render the same pages; the language comes from the URL.
-const ES_PAGES = {
+// Component for every page in src/lib/seoRoutes.js. Its English and Spanish URLs
+// both render it; the language comes from the URL.
+const sizePage = (id) => {
+  const P = (props) => <CompressToSize id={id} {...props} />;
+  P.preload = CompressToSize.preload;
+  return P;
+};
+const PAGE_COMPONENTS = {
   home: Home, compress: CompressPdf, pdfToWord: PdfToWord, merge: MergePdf, split: SplitPdf,
   pdfToJpg: PdfToJpg, wordToPdf: WordToPdf, signPdf: SignPdf, organizePdf: OrganizePdf,
   pdfToExcel: PdfToExcel, protectPdf: ProtectPdf, pdfToPowerpoint: PdfToPowerpoint,
   webToPdf: WebToPdf, pricing: Pricing,
+  compress100kb: sizePage('compress100kb'), compress200kb: sizePage('compress200kb'),
+  compress500kb: sizePage('compress500kb'), compress1mb: sizePage('compress1mb'),
+  compressEmail: sizePage('compressEmail'),
+  compressFree: CompressPdfFree, pdfToWordFree: PdfToWordFree,
+  vsIlovepdf: VsIlovepdf, vsSmallpdf: VsSmallpdf, vsAdobe: VsAdobe,
+  privacy: PrivacyPolicy, terms: TermsOfService, cookies: CookiePolicy, refund: RefundPolicy,
+  disclaimer: Disclaimer,
 };
+const OTHER_ROUTES = { '/success': Success, '/checkout': Checkout };
+
+const PAGE_ROUTES = PAGES.flatMap((page) => ['en', 'es']
+  .filter((l) => page[l] && PAGE_COMPONENTS[page.id])
+  .map((l) => ({ path: page[l].path, Component: PAGE_COMPONENTS[page.id] })));
+
+/** Loads the code of the page at `pathname` (used before the first render). */
+export function preloadRoute(pathname) {
+  const hit = findByPath(pathname);
+  const Component = hit ? PAGE_COMPONENTS[hit.page.id] : OTHER_ROUTES[pathname.replace(/\/+$/, '')];
+  return Component?.preload?.() ?? Promise.resolve();
+}
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, authModalOpen, authReturnUrl, closeAuthModal } = useAuth();
-
-  if (isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-primary rounded-full animate-spin"></div>
-      </div>
-    );
-  }
+  const { authModalOpen, authReturnUrl, closeAuthModal } = useAuth();
 
   return (
     <>
@@ -177,34 +195,11 @@ const AuthenticatedApp = () => {
       <LanguageSync />
       <Routes>
         <Route element={<AppLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/compress-pdf" element={<CompressPdf />} />
-          <Route path="/pdf-to-word" element={<PdfToWord />} />
-          <Route path="/merge-pdf" element={<MergePdf />} />
-          <Route path="/split-pdf" element={<SplitPdf />} />
-          <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
-          <Route path="/word-to-pdf" element={<WordToPdf />} />
-          <Route path="/sign-pdf" element={<SignPdf />} />
-          <Route path="/organize-pdf" element={<OrganizePdf />} />
-          <Route path="/pdf-to-excel" element={<PdfToExcel />} />
-          <Route path="/protect-pdf" element={<ProtectPdf />} />
-          <Route path="/pricing" element={<Pricing />} />
-          <Route path="/vs-smallpdf" element={<VsSmallpdf />} />
-          <Route path="/vs-adobe" element={<VsAdobe />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<TermsOfService />} />
-          <Route path="/cookie-policy" element={<CookiePolicy />} />
-          <Route path="/refund-policy" element={<RefundPolicy />} />
-          <Route path="/disclaimer" element={<Disclaimer />} />
-          <Route path="/success" element={<Success />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/pdf-to-powerpoint" element={<PdfToPowerpoint />} />
-          <Route path="/web-to-pdf" element={<WebToPdf />} />
-          <Route path="/vs-ilovepdf" element={<VsIlovepdf />} />
-          <Route path="/compress-pdf-free" element={<CompressPdfFree />} />
-          <Route path="/pdf-to-word-free" element={<PdfToWordFree />} />
-          {Object.entries(ES_PAGES).map(([id, Page]) => (
-            <Route key={id} path={getPage(id).es.path} element={<Page />} />
+          {PAGE_ROUTES.map(({ path, Component }) => (
+            <Route key={path} path={path} element={<Component />} />
+          ))}
+          {Object.entries(OTHER_ROUTES).map(([path, Component]) => (
+            <Route key={path} path={path} element={<Component />} />
           ))}
         </Route>
         <Route path="*" element={<PageNotFound />} />
@@ -218,14 +213,15 @@ const AuthenticatedApp = () => {
 function App() {
   return (
     <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
+      {/* Light framer-motion build: components use `m.*` with only the DOM animation features. */}
+      <LazyMotion features={domAnimation}>
         <I18nProvider>
           <Router>
             <AuthenticatedApp />
           </Router>
           <Toaster />
         </I18nProvider>
-      </QueryClientProvider>
+      </LazyMotion>
     </AuthProvider>
   );
 }

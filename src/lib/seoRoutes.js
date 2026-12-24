@@ -1,6 +1,5 @@
 // Central SEO config: one entry per indexable page.
 // Plain JS (no aliases, no JSX) so scripts/prerender.mjs can import it at build time.
-import { TOOL_DATA } from './seoContent.js';
 
 export const SITE_URL = 'https://www.filexone.com';
 export const SITE_NAME = 'FileXone';
@@ -39,6 +38,71 @@ export const PAGES = [
       title: 'Comprimir PDF Online Gratis — Reduce el Tamaño sin Perder Calidad | FileXone',
       description: 'Comprime archivos PDF online gratis. Reduce el peso de tu PDF sin perder calidad, sin instalar nada. Ideal para enviar por email o WhatsApp.',
       h1: 'Comprimir PDF online gratis',
+    }),
+  tool('compress100kb', 'compress100kb',
+    {
+      path: '/compress-pdf-to-100kb',
+      title: 'Compress PDF to 100KB Online Free — Reduce PDF Size to 100 KB | FileXone',
+      description: 'Compress a PDF to 100 KB for online application forms, job sites and government portals. Free, no sign-up — see the final size before you download.',
+      h1: 'Compress PDF to 100 KB',
+    },
+    {
+      path: '/es/comprimir-pdf-a-100kb',
+      title: 'Comprimir PDF a 100KB Online Gratis — Reducir PDF a 100 KB | FileXone',
+      description: 'Comprime un PDF a 100 KB para formularios online, webs de empleo y portales del gobierno. Gratis y sin registro: ves el tamaño final antes de descargar.',
+      h1: 'Comprimir PDF a 100 KB',
+    }),
+  tool('compress200kb', 'compress200kb',
+    {
+      path: '/compress-pdf-to-200kb',
+      title: 'Compress PDF to 200KB Online Free — Reduce PDF Size to 200 KB | FileXone',
+      description: 'Compress a PDF to 200 KB for online applications, ID uploads and scanned certificates. Free, no sign-up — see the final size before you download.',
+      h1: 'Compress PDF to 200 KB',
+    },
+    {
+      path: '/es/comprimir-pdf-a-200kb',
+      title: 'Comprimir PDF a 200KB Online Gratis — Reducir PDF a 200 KB | FileXone',
+      description: 'Comprime un PDF a 200 KB para solicitudes online, documentos de identidad y certificados escaneados. Gratis y sin registro: ves el tamaño final antes de descargar.',
+      h1: 'Comprimir PDF a 200 KB',
+    }),
+  tool('compress500kb', 'compress500kb',
+    {
+      path: '/compress-pdf-to-500kb',
+      title: 'Compress PDF to 500KB Online Free — Reduce PDF Size to 500 KB | FileXone',
+      description: 'Compress a PDF to 500 KB for emails, website uploads and chats. Free, no sign-up — see the final size before you download.',
+      h1: 'Compress PDF to 500 KB',
+    },
+    {
+      path: '/es/comprimir-pdf-a-500kb',
+      title: 'Comprimir PDF a 500KB Online Gratis — Reducir PDF a 500 KB | FileXone',
+      description: 'Comprime un PDF a 500 KB para correos, subidas a webs y chats. Gratis y sin registro: ves el tamaño final antes de descargar.',
+      h1: 'Comprimir PDF a 500 KB',
+    }),
+  tool('compress1mb', 'compress1mb',
+    {
+      path: '/compress-pdf-to-1mb',
+      title: 'Compress PDF to 1MB Online Free — Reduce PDF Size to 1 MB | FileXone',
+      description: 'Compress a PDF to 1 MB for school, insurance and HR upload portals. Free, no sign-up — see the final size before you download.',
+      h1: 'Compress PDF to 1 MB',
+    },
+    {
+      path: '/es/comprimir-pdf-a-1mb',
+      title: 'Comprimir PDF a 1MB Online Gratis — Reducir PDF a 1 MB | FileXone',
+      description: 'Comprime un PDF a 1 MB para plataformas educativas, aseguradoras y portales de RR. HH.. Gratis y sin registro: ves el tamaño final antes de descargar.',
+      h1: 'Comprimir PDF a 1 MB',
+    }),
+  tool('compressEmail', 'compressEmail',
+    {
+      path: '/compress-pdf-for-email',
+      title: 'Compress PDF for Email — Make PDFs Small Enough to Attach | FileXone',
+      description: 'Shrink a PDF so it fits as an email attachment in Gmail, Outlook or Yahoo. Free online, no sign-up, nothing to install.',
+      h1: 'Compress PDF for Email',
+    },
+    {
+      path: '/es/comprimir-pdf-para-correo',
+      title: 'Comprimir PDF para Enviar por Correo — Reduce el PDF para Adjuntarlo | FileXone',
+      description: 'Reduce un PDF para que quepa como adjunto en Gmail, Outlook o Yahoo. Gratis, online, sin registro y sin instalar nada.',
+      h1: 'Comprimir PDF para enviar por correo',
     }),
   tool('pdfToWord', 'pdfToWord',
     {
@@ -299,42 +363,4 @@ export function alternates(page) {
     { hreflang: 'es', href: absUrl(page.es.path) },
     { hreflang: 'x-default', href: absUrl(page.en.path) },
   ];
-}
-
-/** Structured data for a page. No ratings: only mark up what is real and visible. */
-export function buildJsonLd(page, lang) {
-  const copy = page[lang];
-  const url = absUrl(copy.path);
-  const graph = [];
-  if (page.type === 'home') {
-    graph.push({
-      '@type': 'WebSite', name: SITE_NAME, url: absUrl(copy.path), inLanguage: lang,
-    });
-    graph.push({
-      '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: OG_IMAGE,
-    });
-  }
-  if (page.type === 'tool') {
-    graph.push({
-      '@type': 'WebApplication',
-      name: `${SITE_NAME} — ${copy.h1}`,
-      url,
-      description: copy.description,
-      inLanguage: lang,
-      applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'Web',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    });
-    const faqs = TOOL_DATA[page.toolKey]?.[lang]?.faqs;
-    if (faqs?.length) {
-      graph.push({
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({
-          '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      });
-    }
-  }
-  if (!graph.length) return null;
-  return { '@context': 'https://schema.org', '@graph': graph };
 }

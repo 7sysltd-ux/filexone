@@ -382,3 +382,169 @@ export const UI_TEXT = {
   en: { whyTitle: 'Why use FileXone?', faqTitle: 'Frequently Asked Questions' },
   es: { whyTitle: '¿Por qué usar FileXone?', faqTitle: 'Preguntas Frecuentes' },
 };
+
+// ─── Compress-to-size pages ───────────────────────────────────────────────────
+// Each page targets one real use case, with its own copy (no near-duplicates).
+const SIZE_DATA = {
+  compress100kb: {
+    en: {
+      intro: 'Many online application forms, government portals and job sites only accept PDFs up to 100 KB. FileXone compresses your PDF and tells you the final size, so you know before you upload whether it fits.',
+      howTitle: 'How to compress a PDF to 100 KB',
+      steps: [
+        { title: 'Upload your PDF', desc: 'Drop the PDF you need to upload to the form or portal.' },
+        { title: 'We compress it for 100 KB', desc: 'FileXone tries the recommended level first and switches to maximum compression if the file is still too big.' },
+        { title: 'Check the size and download', desc: 'You see the final size next to the 100 KB target before you download.' },
+      ],
+      faqs: [
+        { q: 'Can every PDF be compressed to 100 KB?', a: 'Not always. Text-only PDFs usually fit easily. Scans and photo-heavy PDFs may stay above 100 KB even at maximum compression. If that happens, split the PDF and upload only the pages that are required.' },
+        { q: 'Will my document still be readable?', a: 'Text stays sharp. Images are compressed more strongly, so very small details in photos or scans can lose some quality.' },
+        { q: 'Why do forms ask for 100 KB?', a: 'Portals that receive thousands of applications limit file size to keep uploads fast and storage low. Check the exact limit on the form: some use 100 KB, others 200 KB or 1 MB.' },
+        { q: 'Is it safe to compress official documents here?', a: 'Files are processed over an encrypted connection and deleted automatically after 1 hour.' },
+      ],
+    },
+    es: {
+      intro: 'Muchos formularios online, portales del gobierno y webs de empleo solo aceptan PDF de hasta 100 KB. FileXone comprime tu PDF y te dice el tamaño final, para que sepas si cabe antes de subirlo.',
+      howTitle: 'Cómo comprimir un PDF a 100 KB',
+      steps: [
+        { title: 'Sube tu PDF', desc: 'Arrastra el PDF que tienes que subir al formulario o portal.' },
+        { title: 'Lo comprimimos para 100 KB', desc: 'FileXone prueba primero el nivel recomendado y pasa a la compresión máxima si el archivo sigue siendo grande.' },
+        { title: 'Revisa el tamaño y descarga', desc: 'Verás el tamaño final junto al objetivo de 100 KB antes de descargar.' },
+      ],
+      faqs: [
+        { q: '¿Se puede comprimir cualquier PDF a 100 KB?', a: 'No siempre. Los PDF con solo texto suelen quedar por debajo sin problema. Los escaneos y los PDF con muchas fotos pueden seguir por encima de 100 KB incluso con la compresión máxima. En ese caso, divide el PDF y sube solo las páginas necesarias.' },
+        { q: '¿Se seguirá leyendo bien el documento?', a: 'El texto se mantiene nítido. Las imágenes se comprimen más, así que los detalles muy pequeños de fotos o escaneos pueden perder algo de calidad.' },
+        { q: '¿Por qué los formularios piden 100 KB?', a: 'Los portales que reciben miles de solicitudes limitan el tamaño para que las subidas sean rápidas y ocupen poco. Revisa el límite exacto del formulario: algunos piden 100 KB y otros 200 KB o 1 MB.' },
+        { q: '¿Es seguro comprimir aquí documentos oficiales?', a: 'Los archivos se procesan por una conexión cifrada y se eliminan automáticamente después de 1 hora.' },
+      ],
+    },
+  },
+  compress200kb: {
+    en: {
+      intro: 'Need a PDF under 200 KB for an online application, an ID upload or a scanned certificate? FileXone compresses it and shows you the final size against the 200 KB limit.',
+      howTitle: 'How to compress a PDF to 200 KB',
+      steps: [
+        { title: 'Upload your PDF', desc: 'Add the scanned document or certificate you need to submit.' },
+        { title: 'Automatic compression for 200 KB', desc: 'If the recommended level is not enough, FileXone applies maximum compression.' },
+        { title: 'Download when it fits', desc: 'Compare the final size with 200 KB and download your file.' },
+      ],
+      faqs: [
+        { q: 'My scan is several MB. Can it reach 200 KB?', a: 'Often yes, because scans contain large images that compress well. Multi-page, high-resolution scans may still be bigger; scanning at a lower resolution (150–200 DPI) helps a lot.' },
+        { q: 'Should I use 200 KB or 100 KB?', a: 'Use the limit the website states. Staying just under it keeps the best possible quality.' },
+        { q: 'Does compressing remove pages or text?', a: 'No. All pages and text stay; only the images inside the PDF are made lighter.' },
+        { q: 'Do I need an account?', a: 'No. You can compress up to 3 times a day for free without signing up.' },
+      ],
+    },
+    es: {
+      intro: '¿Necesitas un PDF de menos de 200 KB para una solicitud online, subir tu documento de identidad o un certificado escaneado? FileXone lo comprime y te muestra el tamaño final frente al límite de 200 KB.',
+      howTitle: 'Cómo comprimir un PDF a 200 KB',
+      steps: [
+        { title: 'Sube tu PDF', desc: 'Añade el documento escaneado o el certificado que tienes que enviar.' },
+        { title: 'Compresión automática para 200 KB', desc: 'Si el nivel recomendado no basta, FileXone aplica la compresión máxima.' },
+        { title: 'Descarga cuando quepa', desc: 'Compara el tamaño final con 200 KB y descarga tu archivo.' },
+      ],
+      faqs: [
+        { q: 'Mi escaneo pesa varios MB. ¿Puede llegar a 200 KB?', a: 'Muchas veces sí, porque los escaneos tienen imágenes grandes que se comprimen bien. Los escaneos de muchas páginas y alta resolución pueden seguir pesando más; escanear a menos resolución (150–200 ppp) ayuda mucho.' },
+        { q: '¿Uso 200 KB o 100 KB?', a: 'Usa el límite que indique la web. Quedarse justo por debajo conserva la mejor calidad posible.' },
+        { q: '¿Comprimir elimina páginas o texto?', a: 'No. Se mantienen todas las páginas y el texto; solo se aligeran las imágenes del PDF.' },
+        { q: '¿Necesito una cuenta?', a: 'No. Puedes comprimir hasta 3 veces al día gratis sin registrarte.' },
+      ],
+    },
+  },
+  compress500kb: {
+    en: {
+      intro: '500 KB is a good size for PDFs you attach to emails, upload to websites or share in chats: small enough to send fast, large enough to keep images clear. FileXone compresses your PDF and confirms when it is under 500 KB.',
+      howTitle: 'How to compress a PDF to 500 KB',
+      steps: [
+        { title: 'Upload your PDF', desc: 'Drop a report, brochure, invoice or presentation exported as PDF.' },
+        { title: 'Compression for 500 KB', desc: 'FileXone keeps quality first and only uses maximum compression if needed.' },
+        { title: 'Download and share', desc: 'Check the final size and send your lighter PDF.' },
+      ],
+      faqs: [
+        { q: 'Will images still look good at 500 KB?', a: 'For most documents, yes. Brochures with many full-page photos may need maximum compression, which softens photos slightly.' },
+        { q: 'Can I compress several PDFs at once?', a: 'Yes. Free users can compress up to 3 PDFs at a time; Pro users up to 20, downloaded together as a ZIP.' },
+        { q: 'Why is my PDF so large in the first place?', a: 'Usually because of high-resolution images or embedded fonts. Exporting from Word or PowerPoint with "minimum size" settings also helps.' },
+        { q: 'Does it work on my phone?', a: 'Yes. FileXone runs in the browser on iPhone, Android, Mac and Windows; nothing to install.' },
+      ],
+    },
+    es: {
+      intro: '500 KB es un buen tamaño para PDF que adjuntas a un correo, subes a una web o compartes en un chat: lo bastante pequeño para enviarse rápido y lo bastante grande para que las imágenes se vean bien. FileXone comprime tu PDF y te confirma cuándo pesa menos de 500 KB.',
+      howTitle: 'Cómo comprimir un PDF a 500 KB',
+      steps: [
+        { title: 'Sube tu PDF', desc: 'Arrastra un informe, folleto, factura o presentación exportada a PDF.' },
+        { title: 'Compresión para 500 KB', desc: 'FileXone prioriza la calidad y solo usa la compresión máxima si hace falta.' },
+        { title: 'Descarga y comparte', desc: 'Revisa el tamaño final y envía tu PDF más ligero.' },
+      ],
+      faqs: [
+        { q: '¿Las imágenes se verán bien a 500 KB?', a: 'En la mayoría de documentos, sí. Los folletos con muchas fotos a página completa pueden necesitar la compresión máxima, que suaviza un poco las fotos.' },
+        { q: '¿Puedo comprimir varios PDF a la vez?', a: 'Sí. Gratis puedes comprimir hasta 3 PDF a la vez; con Pro hasta 20, descargados juntos en un ZIP.' },
+        { q: '¿Por qué mi PDF pesa tanto?', a: 'Normalmente por imágenes de alta resolución o fuentes incrustadas. Exportar desde Word o PowerPoint con la opción de "tamaño mínimo" también ayuda.' },
+        { q: '¿Funciona en el móvil?', a: 'Sí. FileXone funciona en el navegador del iPhone, Android, Mac y Windows; no hay que instalar nada.' },
+      ],
+    },
+  },
+  compress1mb: {
+    en: {
+      intro: 'Upload forms on school platforms, insurance and HR portals often cap files at 1 MB. FileXone compresses your PDF to fit and shows the final size before you download.',
+      howTitle: 'How to compress a PDF to 1 MB',
+      steps: [
+        { title: 'Upload your PDF', desc: 'Add the assignment, claim or document the portal rejected as too big.' },
+        { title: 'Compression for 1 MB', desc: 'Most PDFs fit with the recommended level, which keeps the best quality.' },
+        { title: 'Upload with confidence', desc: 'Download the file once it is under 1 MB.' },
+      ],
+      faqs: [
+        { q: 'Is 1 MB 1,000 KB or 1,024 KB?', a: 'Websites use both. FileXone aims for 1,000 KB, so your file fits whichever one the portal uses.' },
+        { q: 'My PDF is 30 MB. Will it get under 1 MB?', a: 'Many will, especially exports with large images. Long scanned documents may not; in that case split the PDF into parts.' },
+        { q: 'Will the PDF stay searchable and selectable?', a: 'Yes. Compression keeps text as text, so you can still search and copy it.' },
+        { q: 'How many PDFs can I compress for free?', a: 'Up to 3 per day. Pro gives unlimited compressions for $7/month.' },
+      ],
+    },
+    es: {
+      intro: 'Los formularios de plataformas educativas, aseguradoras y portales de recursos humanos suelen limitar los archivos a 1 MB. FileXone comprime tu PDF para que quepa y te enseña el tamaño final antes de descargarlo.',
+      howTitle: 'Cómo comprimir un PDF a 1 MB',
+      steps: [
+        { title: 'Sube tu PDF', desc: 'Añade el trabajo, la reclamación o el documento que el portal rechazó por pesar demasiado.' },
+        { title: 'Compresión para 1 MB', desc: 'La mayoría de los PDF caben con el nivel recomendado, que conserva la mejor calidad.' },
+        { title: 'Súbelo sin problemas', desc: 'Descarga el archivo cuando pese menos de 1 MB.' },
+      ],
+      faqs: [
+        { q: '¿1 MB son 1.000 KB o 1.024 KB?', a: 'Las webs usan las dos medidas. FileXone apunta a 1.000 KB, así que tu archivo cabe en cualquiera de los dos casos.' },
+        { q: 'Mi PDF pesa 30 MB. ¿Bajará de 1 MB?', a: 'Muchos sí, sobre todo los exportados con imágenes grandes. Los escaneos largos puede que no; en ese caso divide el PDF en partes.' },
+        { q: '¿Se podrá seguir buscando y copiando el texto?', a: 'Sí. La compresión mantiene el texto como texto, así que se puede buscar y copiar.' },
+        { q: '¿Cuántos PDF puedo comprimir gratis?', a: 'Hasta 3 al día. Con Pro las compresiones son ilimitadas por $7/mes.' },
+      ],
+    },
+  },
+  compressEmail: {
+    en: {
+      intro: 'Gmail and Yahoo limit attachments to 25 MB and Outlook.com to 20 MB, and many work inboxes accept even less. FileXone shrinks your PDF so it goes through as a normal attachment instead of a cloud link.',
+      howTitle: 'How to compress a PDF for email',
+      steps: [
+        { title: 'Upload your PDF', desc: 'Add the file your email app refused to attach.' },
+        { title: 'We make it email-friendly', desc: 'FileXone compresses it and uses maximum compression if it is still too big for an attachment.' },
+        { title: 'Attach and send', desc: 'Download the smaller PDF and attach it to your email.' },
+      ],
+      faqs: [
+        { q: 'What is the maximum attachment size?', a: 'Gmail and Yahoo Mail allow up to 25 MB, and Outlook.com up to 20 MB. Company email servers often set lower limits, so a smaller file is safer.' },
+        { q: 'Why not just send a Google Drive or OneDrive link?', a: 'Links can expire or ask the recipient to request access. A compressed attachment opens straight away, even offline.' },
+        { q: 'Can I compress several attachments at once?', a: 'Yes: up to 3 PDFs on the free plan and 20 with Pro.' },
+        { q: 'Will the recipient notice lower quality?', a: 'Usually not. Text stays sharp; only images are optimized.' },
+      ],
+    },
+    es: {
+      intro: 'Gmail y Yahoo limitan los adjuntos a 25 MB y Outlook.com a 20 MB, y muchos correos de empresa aceptan todavía menos. FileXone reduce tu PDF para que se envíe como adjunto normal y no como enlace a la nube.',
+      howTitle: 'Cómo comprimir un PDF para enviarlo por correo',
+      steps: [
+        { title: 'Sube tu PDF', desc: 'Añade el archivo que tu correo no te dejó adjuntar.' },
+        { title: 'Lo preparamos para el correo', desc: 'FileXone lo comprime y aplica la compresión máxima si sigue siendo demasiado grande para adjuntarlo.' },
+        { title: 'Adjunta y envía', desc: 'Descarga el PDF más ligero y adjúntalo a tu correo.' },
+      ],
+      faqs: [
+        { q: '¿Cuál es el tamaño máximo de un adjunto?', a: 'Gmail y Yahoo Mail permiten hasta 25 MB, y Outlook.com hasta 20 MB. Los servidores de correo de empresa suelen poner límites más bajos, así que un archivo más pequeño es más seguro.' },
+        { q: '¿Por qué no enviar un enlace de Google Drive u OneDrive?', a: 'Los enlaces pueden caducar o pedir al destinatario que solicite acceso. Un adjunto comprimido se abre al momento, incluso sin conexión.' },
+        { q: '¿Puedo comprimir varios adjuntos a la vez?', a: 'Sí: hasta 3 PDF con el plan gratis y 20 con Pro.' },
+        { q: '¿El destinatario notará menos calidad?', a: 'Normalmente no. El texto se mantiene nítido; solo se optimizan las imágenes.' },
+      ],
+    },
+  },
+};
+Object.assign(TOOL_DATA, SIZE_DATA);

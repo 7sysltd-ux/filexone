@@ -32,7 +32,9 @@ function Header() {
       <div className="max-w-7xl mx-auto h-full flex items-center justify-between px-4">
         <Link to="/" className="flex items-center shrink-0">
           <img
-            src="/logo.png"
+            src="/logo-sm.png"
+            width="138"
+            height="36"
             alt="FileXone"
             className="h-9 w-auto"
           />
