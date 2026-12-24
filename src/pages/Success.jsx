@@ -1,29 +1,41 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useL } from '@/lib/i18n';
 import Link from '@/components/LocalizedLink';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Zap, Monitor, Smartphone } from 'lucide-react';
+import { CheckCircle2, Zap, Monitor, Smartphone, Loader2, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/supabaseClient';
 import { useAuth } from '@/lib/AuthContext';
 
 export default function Success() {
   const L = useL();
-  const { user } = useAuth();
+  const { user, isLoadingAuth, refreshProfile, openSignIn } = useAuth();
+  // checking → active | pending (webhook not received yet) | guest (not signed in)
+  const [status, setStatus] = useState('checking');
 
+  // Pro is granted by the Stripe webhook on the server. Here we only wait for it.
   useEffect(() => {
+    if (isLoadingAuth) return;
+    if (!user) { setStatus('guest'); return; }
+    let cancelled = false;
     (async () => {
-      try {
-        const { data: { user: authUser } } = await supabase.auth.getUser();
-        if (authUser) {
-          await supabase.from('profiles').update({
-            is_pro: true,
-            pro_activated_at: new Date().toISOString(),
-          }).eq('id', authUser.id);
+      for (let i = 0; i < 20 && !cancelled; i++) {
+        const { data } = await supabase.from('profiles').select('is_pro').eq('id', user.id).single();
+        if (data?.is_pro) {
+          await refreshProfile?.();
+          if (!cancelled) setStatus('active');
+          return;
         }
-      } catch (e) {}
+        await new Promise((r) => setTimeout(r, 3000));
+      }
+      if (!cancelled) setStatus('pending');
     })();
-  }, []);
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoadingAuth, user?.id]);
+
+  const active = status === 'active';
+  const Icon = active ? CheckCircle2 : status === 'checking' ? Loader2 : Clock;
 
   return (
     <div className="min-h-[90vh] flex items-center justify-center px-4 py-12">
@@ -40,11 +52,14 @@ export default function Success() {
           transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.1 }}
           className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6"
         >
-          <CheckCircle2 className="w-12 h-12 text-primary" />
+          <Icon className={`w-12 h-12 text-primary ${status === 'checking' ? 'animate-spin' : ''}`} />
         </motion.div>
 
         <h1 className="text-3xl font-extrabold text-foreground mb-2">
-          {L("You're now Pro! 🎉", '¡Ya eres Pro! 🎉')}
+          {active && L("You're now Pro! 🎉", '¡Ya eres Pro! 🎉')}
+          {status === 'checking' && L('Activating your Pro account…', 'Activando tu cuenta Pro…')}
+          {status === 'pending' && L('Payment received — activation in progress', 'Pago recibido: activación en curso')}
+          {status === 'guest' && L('Thanks for your purchase!', '¡Gracias por tu compra!')}
         </h1>
 
         {user?.email && (
@@ -54,8 +69,17 @@ export default function Success() {
         )}
 
         <p className="text-muted-foreground text-base mb-8">
-          {L('Unlimited access is active on all your devices.', 'El acceso ilimitado está activo en todos tus dispositivos.')}
+          {active && L('Unlimited access is active on all your devices.', 'El acceso ilimitado está activo en todos tus dispositivos.')}
+          {status === 'checking' && L('We are confirming your payment with Stripe. This usually takes a few seconds.', 'Estamos confirmando tu pago con Stripe. Suele tardar unos segundos.')}
+          {status === 'pending' && L('Stripe has not confirmed the payment yet. Refresh this page in a minute; if Pro is still not active, email us and we will fix it right away.', 'Stripe aún no ha confirmado el pago. Recarga esta página en un minuto; si Pro sigue sin activarse, escríbenos y lo solucionamos enseguida.')}
+          {status === 'guest' && L('Sign in with the email you used to pay and Pro will be active on your account.', 'Inicia sesión con el correo que usaste al pagar y tu cuenta tendrá Pro activado.')}
         </p>
+
+        {status === 'guest' && (
+          <Button onClick={() => openSignIn?.(window.location.href)} className="w-full h-12 text-base font-bold rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground mb-4">
+            {L('Sign In', 'Iniciar sesión')}
+          </Button>
+        )}
 
         {/* CTA principal */}
         <Link to="/">

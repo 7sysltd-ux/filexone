@@ -101,6 +101,7 @@ export const AuthProvider = ({ children }) => {
       authError,
       appPublicSettings: null,
       logout,
+      refreshProfile: () => (user ? fetchProfile(user.id) : Promise.resolve()),
       navigateToLogin,
       openSignIn,
       authModalOpen,

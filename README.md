@@ -70,16 +70,24 @@ supabase functions deploy web-to-pdf
 2. Save it as `public/logo.png`
 3. Save an OG image as `public/og-image.png` (used for social media previews)
 
-### Step 5 — Stripe Webhook (Optional but recommended)
+### Step 5 — Stripe Webhook (required: this is what grants Pro)
 
-To automatically activate Pro status when someone pays:
+Pro is granted **only** by the `stripe-webhook` function when Stripe confirms a
+payment. The browser can no longer set `is_pro` (see `002_lock_pro_status.sql`).
 
-1. In Stripe Dashboard → Webhooks, create a new endpoint pointing to:
+1. Deploy the function (Stripe sends no Supabase JWT, hence `--no-verify-jwt`):
+   `supabase functions deploy stripe-webhook --no-verify-jwt`
+2. Stripe Dashboard → Developers → Webhooks → Add endpoint:
    `https://YOUR_PROJECT.supabase.co/functions/v1/stripe-webhook`
-2. Listen for `checkout.session.completed` events
-3. Create a new edge function `stripe-webhook` that updates the user's `is_pro` status
+   Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+   `customer.subscription.updated`, `customer.subscription.deleted`
+3. Copy the endpoint's signing secret and set it:
+   `supabase secrets set STRIPE_WEBHOOK_SECRET=whsec_...`
+4. Run `supabase/migrations/002_lock_pro_status.sql` in the SQL Editor.
 
-Currently, Pro activation happens on the `/success` page when the user returns from Stripe.
+The checkout link carries `client_reference_id` (the account id), so payments are
+matched to the signed-in account; otherwise by email, or kept in `pro_grants`
+until an account with that email signs up.
 
 ## Project Structure
 
@@ -103,9 +111,11 @@ supabase/
 ├── functions/
 │   ├── cloud-convert/        # PDF conversion (migrated from base44)
 │   ├── pdfco-proxy/          # PDF.co proxy (migrated from base44)
-│   └── web-to-pdf/           # Web to PDF (migrated from base44)
+│   ├── web-to-pdf/           # Web to PDF (migrated from base44)
+│   └── stripe-webhook/       # Grants/removes Pro from Stripe events
 ├── migrations/
-│   └── 001_initial.sql       # Database schema
+│   ├── 001_initial.sql       # Database schema
+│   └── 002_lock_pro_status.sql # Only the webhook can change Pro
 vercel.json                   # SPA routing config
 .env.example                  # Environment variables template
 ```
