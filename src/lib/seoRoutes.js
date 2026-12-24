@@ -252,14 +252,14 @@ export const PAGES = [
     type: 'page',
     en: {
       path: '/pricing',
-      title: 'Pricing — FileXone Pro for $7/month, Unlimited PDF Tools',
-      description: 'FileXone Pro: unlimited access to every PDF tool for $7/month. Start free with 3 uses per day. Cancel anytime.',
+      title: 'Pricing — FileXone Pro from $4.08/month, Unlimited PDF Tools',
+      description: 'FileXone Pro: unlimited access to every PDF tool for $7/month, $49/year or a $5 7-day pass. Start free with 3 uses per day. Cancel anytime.',
       h1: 'Pricing',
     },
     es: {
       path: '/es/precios',
-      title: 'Precios — FileXone Pro por $7/mes, Herramientas PDF Ilimitadas',
-      description: 'FileXone Pro: acceso ilimitado a todas las herramientas PDF por $7/mes. Empieza gratis con 3 usos al día. Cancela cuando quieras.',
+      title: 'Precios — FileXone Pro desde $4,08/mes, Herramientas PDF Ilimitadas',
+      description: 'FileXone Pro: acceso ilimitado a todas las herramientas PDF por $7/mes, $49/año o un pase de 7 días por $5. Empieza gratis con 3 usos al día. Cancela cuando quieras.',
       h1: 'Precios',
     },
   },

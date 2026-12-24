@@ -8,8 +8,8 @@ import { supabase } from '@/lib/supabaseClient';
 // A plan whose link is empty is hidden from the site.
 export const PAYMENT_LINKS = {
   monthly: 'https://buy.stripe.com/3cI6oJ6U18KHfpZ0rVfw400',
-  annual: '',
-  pass: '',
+  annual: 'https://buy.stripe.com/dRmbJ36U12mj4LlcaDfw403',
+  pass: 'https://buy.stripe.com/00w7sNcele517Xxa2vfw404',
 };
 
 export const PLAN_PRICES = {

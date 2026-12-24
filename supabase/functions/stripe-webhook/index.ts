@@ -23,6 +23,27 @@ const PRO_STATUSES = new Set(["active", "trialing", "past_due"]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TOLERANCE_SECONDS = 300;
 
+// The Stripe account also sells other businesses' products, and Stripe sends every
+// event of the account here. Only FileXone purchases may grant or remove Pro.
+const FILEXONE_PAYMENT_LINKS = new Set([
+  "plink_1TJxa8QkxbovLos9L3HpNYw9", // monthly $7, 3-day trial
+  "plink_1UqJXAQkxbovLos93K9wj9BJ", // yearly $49
+  "plink_1UqJXAQkxbovLos9UmWStM6B", // 7-day pass $5
+]);
+const FILEXONE_PRODUCTS = new Set(["prod_UIYf9Th9v07W4J"]); // FileXone Pro (monthly and yearly prices)
+
+function isFilexoneCheckout(session: any) {
+  return session.metadata?.app === "filexone" || FILEXONE_PAYMENT_LINKS.has(session.payment_link);
+}
+
+function isFilexoneSubscription(sub: any) {
+  if (sub.metadata?.app === "filexone") return true;
+  return (sub.items?.data ?? []).some((item: any) => {
+    const product = item.price?.product;
+    return FILEXONE_PRODUCTS.has(typeof product === "string" ? product : product?.id);
+  });
+}
+
 const enc = new TextEncoder();
 
 function hex(buf: ArrayBuffer) {
@@ -83,6 +104,7 @@ async function grantToProfiles(column: string, value: string, isPass: boolean, c
 
 // Grant Pro for a completed checkout: by account id, else by email, else keep it pending.
 async function grantFromCheckout(session: any) {
+  if (!isFilexoneCheckout(session)) return "not a FileXone purchase";
   const paid = session.payment_status === "paid" || session.payment_status === "no_payment_required";
   if (!paid) return "checkout not paid yet";
 
@@ -114,6 +136,7 @@ async function grantFromCheckout(session: any) {
 }
 
 async function syncSubscription(sub: any, deleted: boolean) {
+  if (!isFilexoneSubscription(sub)) return "not a FileXone subscription";
   const customer = typeof sub.customer === "string" ? sub.customer : sub.customer?.id;
   if (!customer) return "subscription without customer";
   const isPro = !deleted && PRO_STATUSES.has(sub.status);
